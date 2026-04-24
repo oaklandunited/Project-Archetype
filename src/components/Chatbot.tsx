@@ -123,32 +123,35 @@ export function Chatbot() {
       {/* Floating Action Button */}
       <button
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-6 right-6 w-14 h-14 rounded-full flex items-center justify-center shadow-lg transition-transform hover:scale-110 z-40 outline-none"
+        className="fixed bottom-6 right-6 w-14 h-14 rounded-full flex items-center justify-center shadow-lg transition-transform hover:scale-110 z-40 outline-none focus-visible:ring-4 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-dark)]"
         style={{ backgroundColor: primaryColor }}
         aria-label="Open Chatbot"
+        aria-expanded={isOpen}
+        aria-controls="chatbot-dialog"
       >
-        <MessageSquareText size={24} className="text-black" />
+        <MessageSquareText size={24} className="text-white" aria-hidden="true" />
       </button>
 
       {/* Chat Window */}
       {isOpen && (
-        <div className="fixed bottom-6 right-6 w-[350px] sm:w-[400px] h-[500px] max-h-[80vh] flex flex-col bg-[#050505] border border-[#333] shadow-2xl z-50 rounded overflow-hidden">
+        <div id="chatbot-dialog" role="dialog" aria-modal="true" aria-labelledby="chatbot-header" className="fixed bottom-6 right-6 w-[350px] sm:w-[400px] h-[500px] max-h-[80vh] flex flex-col bg-[var(--panel-bg)] border border-[var(--panel-border)] shadow-2xl z-50 rounded-xl overflow-hidden">
           {/* Header */}
-          <div className="flex items-center justify-between p-4 border-b border-[#222]" style={{ backgroundColor: "#111" }}>
+          <div className="flex items-center justify-between p-4 border-b border-[var(--panel-border)] bg-[var(--bg-dark)]">
             <div className="flex items-center gap-2">
-              <MessageSquareText size={18} style={{ color: primaryColor }} />
-              <h3 className="font-mono text-sm font-bold uppercase tracking-wider text-white">Project Archetypes Guide</h3>
+              <MessageSquareText size={18} style={{ color: primaryColor }} aria-hidden="true" />
+              <h3 id="chatbot-header" className="text-sm font-bold uppercase tracking-wider text-[var(--text-main)]">Project Archetypes Guide</h3>
             </div>
             <button
               onClick={() => setIsOpen(false)}
-              className="text-[#888] hover:text-white transition-colors outline-none"
+              className="text-[var(--text-muted)] hover:text-white transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded p-1"
+              aria-label="Close Chatbot"
             >
-              <X size={18} />
+              <X size={18} aria-hidden="true" />
             </button>
           </div>
 
           {/* Messages */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-4">
+          <div className="flex-1 overflow-y-auto p-4 space-y-4" role="log" aria-live="polite" aria-atomic="false">
             {messages.map((message) => (
               <div
                 key={message.id}
@@ -157,18 +160,18 @@ export function Chatbot() {
                 }`}
               >
                 <div
-                  className={`max-w-[85%] rounded p-3 text-sm font-mono overflow-x-auto`}
+                  className={`max-w-[85%] rounded-lg p-3 text-sm shadow-sm overflow-x-auto`}
                   style={{
                     backgroundColor:
-                      message.role === "user" ? primaryColor + "20" : "#111",
-                    color: message.role === "user" ? primaryColor : "#eee",
-                    border: `1px solid ${message.role === "user" ? primaryColor + "40" : "#222"}`,
+                      message.role === "user" ? primaryColor : "var(--bg-dark)",
+                    color: message.role === "user" ? "#ffffff" : "var(--text-main)",
+                    border: `1px solid ${message.role === "user" ? primaryColor : "var(--panel-border)"}`,
                   }}
                 >
                   {message.role === "user" ? (
                     <div className="whitespace-pre-wrap">{message.content}</div>
                   ) : (
-                    <div className="prose prose-invert prose-p:my-1 prose-pre:bg-[#000] prose-pre:border prose-pre:border-[#333] max-w-none text-xs">
+                    <div className="prose prose-invert prose-p:my-1 prose-pre:bg-[var(--panel-bg)] prose-pre:border prose-pre:border-[var(--panel-border)] max-w-none text-sm">
                       <Markdown>{message.content}</Markdown>
                     </div>
                   )}
@@ -177,9 +180,9 @@ export function Chatbot() {
             ))}
             {isTyping && (
               <div className="flex justify-start">
-                <div className="max-w-[85%] rounded p-3 text-sm font-mono bg-[#111] border border-[#222] text-[#888] flex items-center gap-2">
-                   <Loader2 size={14} className="animate-spin" style={{ color: primaryColor }} />
-                   Project Archetypes is typing...
+                <div className="max-w-[85%] rounded p-3 text-sm bg-[var(--bg-dark)] border border-[var(--panel-border)] text-[var(--text-muted)] flex items-center gap-2" role="status" aria-live="polite">
+                   <Loader2 size={14} className="animate-spin" style={{ color: primaryColor }} aria-hidden="true" />
+                   <span className="sr-only">Bot is typing</span>Project Archetypes is typing...
                 </div>
               </div>
             )}
@@ -187,23 +190,25 @@ export function Chatbot() {
           </div>
 
           {/* Input Area */}
-          <form onSubmit={handleSubmit} className="p-3 border-t border-[#222] bg-[#0a0a0a]">
+          <form onSubmit={handleSubmit} className="p-3 border-t border-[var(--panel-border)] bg-[var(--bg-dark)]">
             <div className="flex items-center gap-2 relative">
+              <label htmlFor="chat-input" className="sr-only">Type a message</label>
               <input
+                id="chat-input"
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask for configuration help..."
-                className="w-full bg-[#000] border border-[#333] pl-3 pr-10 py-2.5 text-xs text-white font-mono outline-none transition-colors"
-                style={{ focusVisible: { borderColor: primaryColor } } as any}
+                className="w-full bg-[var(--panel-bg)] border border-[var(--panel-border)] rounded-md pl-3 pr-10 py-2.5 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:border-[var(--accent)] text-[var(--text-main)]"
                 disabled={isTyping}
               />
               <button
                 type="submit"
                 disabled={!input.trim() || isTyping}
-                className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[#888] hover:text-white disabled:opacity-50 transition-colors"
+                aria-label="Send message"
+                className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[var(--text-muted)] hover:text-white disabled:opacity-50 transition-colors focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded focus-visible:outline-none"
               >
-                <Send size={16} />
+                <Send size={16} aria-hidden="true" />
               </button>
             </div>
           </form>

@@ -156,7 +156,7 @@ export default function Configurator() {
                 <div className="flex justify-end pt-8 border-t border-[var(--panel-border)]">
                   <button
                     onClick={() => setStep('behaviors')}
-                    className="bg-white border-none text-black px-12 py-3 text-xs font-extrabold uppercase outline-none hover:bg-gray-200 transition-colors cursor-pointer"
+                    className="bg-[var(--accent)] border-none text-white px-12 py-3 text-sm font-semibold rounded hover:bg-[var(--accent-hover)] transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-dark)] shadow-sm"
                   >
                     Next Step
                   </button>
@@ -219,16 +219,16 @@ export default function Configurator() {
                     </div>
                   </div>
                 </div>
-                <div className="flex justify-between pt-4">
+                    <div className="flex justify-between pt-4">
                   <button
                     onClick={() => setStep('projects')}
-                    className="bg-transparent border border-[#444] text-[#888] px-8 py-3 text-xs font-bold uppercase hover:text-white hover:border-gray-400 transition-colors cursor-pointer"
+                    className="bg-[var(--panel-bg)] border border-[var(--panel-border)] text-[var(--text-muted)] px-8 py-3 text-sm font-semibold rounded hover:text-white hover:border-[var(--accent)] transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-dark)] shadow-sm"
                   >
                     Back
                   </button>
                   <button
                     onClick={() => setStep('boundaries')}
-                    className="bg-white border-none text-black px-12 py-3 text-xs font-extrabold uppercase outline-none hover:bg-gray-200 transition-colors cursor-pointer"
+                    className="bg-[var(--accent)] border-none text-white px-12 py-3 text-sm font-semibold rounded hover:bg-[var(--accent-hover)] transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-dark)] shadow-sm"
                   >
                     Next Step
                   </button>
@@ -273,13 +273,13 @@ export default function Configurator() {
                 <div className="flex justify-between pt-4">
                   <button
                     onClick={() => setStep('behaviors')}
-                    className="bg-transparent border border-[#444] text-[#888] px-8 py-3 text-xs font-bold uppercase hover:text-white hover:border-gray-400 transition-colors cursor-pointer"
+                    className="bg-[var(--panel-bg)] border border-[var(--panel-border)] text-[var(--text-muted)] px-8 py-3 text-sm font-semibold rounded hover:text-white hover:border-[var(--accent)] transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-dark)] shadow-sm"
                   >
                     Back
                   </button>
                   <button
                     onClick={() => setStep('specialized')}
-                    className="bg-white border-none text-black px-12 py-3 text-xs font-extrabold uppercase outline-none hover:bg-gray-200 transition-colors cursor-pointer"
+                    className="bg-[var(--accent)] border-none text-white px-12 py-3 text-sm font-semibold rounded hover:bg-[var(--accent-hover)] transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-dark)] shadow-sm"
                   >
                     Next Step
                   </button>
@@ -336,13 +336,13 @@ export default function Configurator() {
                 <div className="flex justify-between pt-4">
                   <button
                     onClick={() => setStep('boundaries')}
-                    className="bg-transparent border border-[#444] text-[#888] px-8 py-3 text-xs font-bold uppercase hover:text-white hover:border-gray-400 transition-colors cursor-pointer"
+                    className="bg-[var(--panel-bg)] border border-[var(--panel-border)] text-[var(--text-muted)] px-8 py-3 text-sm font-semibold rounded hover:text-white hover:border-[var(--accent)] transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-dark)] shadow-sm"
                   >
                     Back
                   </button>
                   <button
                     onClick={() => setStep('git')}
-                    className="bg-white border-none text-black px-12 py-3 text-xs font-extrabold uppercase outline-none hover:bg-gray-200 transition-colors cursor-pointer"
+                    className="bg-[var(--accent)] border-none text-white px-12 py-3 text-sm font-semibold rounded hover:bg-[var(--accent-hover)] transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-dark)] shadow-sm"
                   >
                     Next Step
                   </button>
@@ -434,13 +434,13 @@ export default function Configurator() {
                 <div className="flex justify-between pt-4">
                   <button
                     onClick={() => setStep('specialized')}
-                    className="bg-transparent border border-[#444] text-[#888] px-8 py-3 text-xs font-bold uppercase hover:text-white hover:border-gray-400 transition-colors cursor-pointer"
+                    className="bg-[var(--panel-bg)] border border-[var(--panel-border)] text-[var(--text-muted)] px-8 py-3 text-sm font-semibold rounded hover:text-white hover:border-[var(--accent)] transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-dark)] shadow-sm"
                   >
                     Back
                   </button>
                   <button
                     onClick={handleGenerate}
-                    className="bg-white border-none text-black px-12 py-3 text-xs font-extrabold uppercase outline-none hover:bg-gray-200 transition-colors cursor-pointer"
+                    className="bg-[var(--accent)] border-none text-white px-12 py-3 text-sm font-semibold rounded hover:bg-[var(--accent-hover)] transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-dark)] shadow-sm"
                   >
                     Generate Files
                   </button>
@@ -479,7 +479,7 @@ export default function Configurator() {
                 <div className="flex justify-start pt-8">
                   <button
                     onClick={() => setStep('projects')}
-                    className="bg-transparent border border-[#444] text-[#888] px-8 py-3 text-xs font-bold uppercase hover:text-white hover:border-gray-400 transition-colors cursor-pointer"
+                    className="bg-[var(--panel-bg)] border border-[var(--panel-border)] text-[var(--text-muted)] px-8 py-3 text-sm font-semibold rounded hover:text-white hover:border-[var(--accent)] transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-dark)] shadow-sm"
                   >
                     Start Over
                   </button>

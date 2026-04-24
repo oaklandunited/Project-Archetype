@@ -150,57 +150,57 @@ export default function Builder() {
 
   return (
     <div className="p-6 lg:p-12 h-full flex flex-col w-full max-w-7xl mx-auto space-y-10">
-      <header className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 pb-6 border-b border-[#222]">
+      <header className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 pb-6 border-b border-[var(--panel-border)]">
         <div>
-           <h1 className="text-4xl font-black uppercase tracking-tight text-white m-0">Skill Builder</h1>
-           <p className="mt-2 text-xs font-mono uppercase tracking-widest text-[#888]">Construct reusable logic & rules for agents</p>
+           <h1 className="text-3xl font-black tracking-tight text-[var(--text-main)] m-0">Skill Builder</h1>
+           <p className="mt-2 text-sm text-[var(--text-muted)]">Construct reusable logic & rules for agents</p>
         </div>
         <div className="flex flex-col md:flex-row items-end md:items-center gap-4">
           <div className="flex items-center gap-2 group relative">
-             <Key size={14} className="text-[#888] absolute left-3" />
+             <Key size={14} className="text-[var(--text-muted)] absolute left-3" />
+             <label htmlFor="github-pat" className="sr-only">GitHub PAT</label>
              <input
+               id="github-pat"
                type="password"
                placeholder="GitHub PAT..."
                value={githubToken}
                onChange={handleTokenChange}
-               className="bg-[#000] border border-[#333] pl-9 pr-3 py-2 text-xs text-white font-mono outline-none w-32 focus:w-48 transition-all h-[36px]"
-               style={{ focusVisible: { borderColor: primaryColor } } as any}
+               className="bg-[var(--bg-dark)] border border-[var(--panel-border)] pl-9 pr-3 py-2 text-sm text-[var(--text-main)] rounded-md outline-none w-32 focus:w-48 transition-all h-[36px] focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:border-[var(--accent)]"
                title="GitHub Personal Access Token for exporting to Gist"
              />
           </div>
           <button
             onClick={() => setShowForm(!showForm)}
-            className="border-none text-black px-6 h-[36px] text-[10px] whitespace-nowrap font-black uppercase tracking-widest transition-colors flex items-center justify-center gap-2"
-            style={{ backgroundColor: primaryColor }}
+            className="bg-[var(--accent)] border-none text-white px-6 h-[36px] text-sm whitespace-nowrap font-semibold rounded-md shadow-sm transition-colors flex items-center justify-center gap-2 hover:bg-[var(--accent-hover)] focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-dark)]"
           >
-            {showForm ? 'Cancel' : <><Plus size={14} /> New Skill</>}
+            {showForm ? 'Cancel' : <><Plus size={16} aria-hidden="true" /> New Skill</>}
           </button>
         </div>
       </header>
 
       {showForm && (
-        <form onSubmit={handleSubmit} className="bg-[#050505] border border-[#222] p-8 space-y-6">
+        <form onSubmit={handleSubmit} className="bg-[var(--panel-bg)] border border-[var(--panel-border)] rounded-xl shadow-sm p-8 space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-[10px] font-mono tracking-widest uppercase text-[#888] mb-2">Skill Name</label>
+              <label htmlFor="skill-name" className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-2">Skill Name</label>
               <input
+                id="skill-name"
                 required
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full bg-[#000] border border-[#333] px-4 py-3 text-sm text-white font-mono outline-none transition-colors"
-                style={{ borderColor: name ? primaryColor : undefined }}
+                className="w-full bg-[var(--bg-dark)] border border-[var(--panel-border)] rounded-md px-4 py-3 text-sm text-[var(--text-main)] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:border-[var(--accent)]"
                 placeholder="e.g. Supabase Auth Integration"
               />
             </div>
             <div>
-              <label className="block text-[10px] font-mono tracking-widest uppercase text-[#888] mb-2">Target Platform</label>
+              <label htmlFor="target-platform" className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-2">Target Platform</label>
               <select
+                id="target-platform"
                 required
                 value={platform}
                 onChange={(e) => setPlatform(e.target.value)}
-                className="w-full bg-[#000] border border-[#333] px-4 py-3 text-sm text-white font-mono outline-none transition-colors appearance-none"
-                style={{ borderColor: platform ? primaryColor : undefined }}
+                className="w-full bg-[var(--bg-dark)] border border-[var(--panel-border)] rounded-md px-4 py-3 text-sm text-[var(--text-main)] outline-none transition-colors appearance-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:border-[var(--accent)]"
               >
                 <option value="" disabled>Select Target Agent...</option>
                 <option value="Anthropic (Claude Code)">Anthropic (Claude Code)</option>
@@ -218,31 +218,31 @@ export default function Builder() {
               </select>
             </div>
             <div className="md:col-span-2">
-              <label className="block text-[10px] font-mono tracking-widest uppercase text-[#888] mb-2">Brief Description</label>
+              <label htmlFor="description" className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-2">Brief Description</label>
               <input
+                id="description"
                 required
                 type="text"
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="w-full bg-[#000] border border-[#333] px-4 py-3 text-sm text-white font-mono outline-none transition-colors"
-                style={{ borderColor: description ? primaryColor : undefined }}
+                className="w-full bg-[var(--bg-dark)] border border-[var(--panel-border)] rounded-md px-4 py-3 text-sm text-[var(--text-main)] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:border-[var(--accent)]"
                 placeholder="What does this skill teach the AI to do?"
               />
             </div>
             <div className="md:col-span-2">
-              <label className="block text-[10px] font-mono tracking-widest uppercase text-[#888] mb-2">Markdown Instructions / Code Payload</label>
+              <label htmlFor="content" className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-2">Markdown Instructions / Code Payload</label>
               <textarea
+                id="content"
                 required
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
-                className="w-full bg-[#000] border border-[#333] px-4 py-4 text-sm font-mono outline-none transition-colors h-64 resize-y leading-relaxed"
-                style={{ borderColor: content ? primaryColor : undefined, color: primaryColor }}
+                className="w-full bg-[var(--bg-dark)] border border-[var(--panel-border)] rounded-md px-4 py-4 text-sm font-mono outline-none transition-colors h-64 resize-y leading-relaxed focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:border-[var(--accent)] focus-visible:text-[var(--text-main)]"
                 placeholder="# Implementation Guidelines..."
               />
             </div>
           </div>
-          <div className="flex justify-end pt-4">
-            <button type="submit" className="border-none text-black px-8 py-3 text-[10px] font-black uppercase tracking-widest transition-colors" style={{ backgroundColor: primaryColor }}>
+          <div className="flex justify-end pt-4 border-t border-[var(--panel-border)]">
+            <button type="submit" className="bg-[var(--accent)] text-white border-none px-8 py-3 text-sm font-semibold rounded-md shadow-sm transition-colors hover:bg-[var(--accent-hover)] focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--panel-bg)]">
               Save Skill
             </button>
           </div>
@@ -250,37 +250,38 @@ export default function Builder() {
       )}
 
       {loading ? (
-        <div className="text-center py-20 text-xs font-mono uppercase tracking-widest text-[#555]">Evaluating DB...</div>
+        <div className="text-center py-20 text-sm font-semibold uppercase tracking-wider text-[var(--text-muted)]">Evaluating DB...</div>
       ) : skills.length === 0 ? (
-        <div className="flex flex-col items-center justify-center p-20 text-center border border-dashed border-[#222]">
-          <Terminal size={32} className="text-[#333] mb-4" />
-          <h3 className="text-lg font-bold text-[#888]">No Skills Loaded</h3>
-          <p className="text-xs font-mono uppercase text-[#555] mt-2">Initialize your first AI skill module.</p>
+        <div className="flex flex-col items-center justify-center p-20 text-center border border-dashed border-[var(--panel-border)] rounded-xl">
+          <Terminal size={32} className="text-[var(--panel-border)] mb-4" />
+          <h3 className="text-lg font-bold text-[var(--text-main)]">No Skills Loaded</h3>
+          <p className="text-sm text-[var(--text-muted)] mt-2">Initialize your first AI skill module.</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-6">
           {skills.map((skill) => (
-            <div key={skill.id} className="group border border-[#222] bg-[#050505] hover:border-[#444] transition-colors p-6 flex flex-col md:flex-row gap-6">
+            <div key={skill.id} className="group border border-[var(--panel-border)] bg-[var(--panel-bg)] rounded-xl shadow-sm hover:border-[var(--text-muted)] transition-colors p-6 flex flex-col md:flex-row gap-6">
                <div className="flex-1">
                  <div className="flex justify-between items-start mb-3">
                    <div className="flex items-center gap-2">
-                     <Code2 size={16} style={{ color: primaryColor }} />
-                     <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#aaa]">{skill.platform}</span>
+                     <Code2 size={16} className="text-[var(--accent)]" aria-hidden="true" />
+                     <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">{skill.platform}</span>
                    </div>
                  </div>
-                 <h3 className="text-xl font-bold mb-2">{skill.name}</h3>
-                 <p className="text-sm text-[#888] mb-4">{skill.description}</p>
+                 <h3 className="text-xl font-bold mb-2 text-[var(--text-main)]">{skill.name}</h3>
+                 <p className="text-sm text-[var(--text-muted)] mb-4">{skill.description}</p>
                  
                </div>
-               <div className="flex-1 bg-[#111] border border-[#222] rounded p-4 max-h-[200px] overflow-y-auto">
-                 <pre className="text-xs font-mono whitespace-pre-wrap" style={{ color: primaryColor }}>{skill.content}</pre>
+               <div className="flex-1 bg-[var(--bg-dark)] border border-[var(--panel-border)] rounded-md p-4 max-h-[200px] overflow-y-auto">
+                 <pre className="text-xs font-mono text-[var(--text-main)] whitespace-pre-wrap">{skill.content}</pre>
                </div>
                <div className="hidden md:flex flex-col justify-start gap-1">
-                   <button 
+                    <button 
                      onClick={() => handlePublishGist(skill)} 
                      disabled={publishingId === skill.id}
-                     className="text-[#444] hover:text-white transition-colors p-2 disabled:opacity-50"
+                     className="text-[var(--panel-border)] hover:text-white transition-colors p-2 disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded"
                      title="Publish to GitHub Gist"
+                     aria-label={`Publish ${skill.name} to GitHub Gist`}
                    >
                      {publishingId === skill.id ? (
                        <svg className="animate-spin h-4 w-4 text-[#888]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -289,8 +290,8 @@ export default function Builder() {
                        </svg>
                      ) : <Github size={16} />}
                    </button>
-                   <button onClick={() => handleDelete(skill.id)} className="text-[#444] hover:text-red-500 transition-colors p-2" title="Delete Skill">
-                     <Trash size={16} />
+                   <button onClick={() => handleDelete(skill.id)} className="text-[#444] hover:text-red-500 transition-colors p-2 focus-visible:ring-2 focus-visible:ring-red-500 rounded" title="Delete Skill" aria-label={`Delete skill ${skill.name}`}>
+                     <Trash size={16} aria-hidden="true" />
                    </button>
                </div>
             </div>

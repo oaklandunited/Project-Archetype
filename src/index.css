@@ -1,18 +1,19 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "Courier New", monospace;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
-  --bg-dark: #050505;
-  --panel-bg: #111111;
-  --panel-border: #333333;
-  --text-main: #f0f0f0;
-  --text-muted: #666666;
-  --accent: #00ff88;
-  --accent-hover: #00cc6a;
+  --bg-dark: #09090b;
+  --panel-bg: #18181b;
+  --panel-border: #27272a;
+  --text-main: #f4f4f5;
+  --text-muted: #a1a1aa;
+  --accent: #6366f1;
+  --accent-hover: #4f46e5;
 }
 
 body {
@@ -32,6 +33,7 @@ body {
 }
 ::-webkit-scrollbar-thumb {
   background: var(--panel-border);
+  border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--text-muted);

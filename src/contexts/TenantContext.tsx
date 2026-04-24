@@ -7,6 +7,7 @@ export interface TenantConfig {
   appName: string;
   primaryColor: string;
   logoUrl: string;
+  customCss?: string;
 }
 
 interface TenantContextType {

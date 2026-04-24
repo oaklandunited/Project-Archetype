@@ -103,68 +103,71 @@ export default function Dashboard() {
 
   return (
     <div className="p-6 lg:p-12 h-full flex flex-col w-full max-w-7xl mx-auto space-y-10">
-      <header className="flex justify-between items-end pb-6 border-b border-[#222]">
+      <header className="flex justify-between items-end pb-6 border-b border-[var(--panel-border)]">
         <div>
-          <h1 className="text-4xl font-black uppercase tracking-tight text-white m-0">Project Repository</h1>
-          <p className="mt-2 text-xs font-mono uppercase tracking-widest text-[#888]">Track your published AI applications</p>
+          <h1 className="text-3xl font-black tracking-tight text-[var(--text-main)] m-0">Project Repository</h1>
+          <p className="mt-2 text-sm text-[var(--text-muted)]">Track your published AI applications</p>
         </div>
         <button
           onClick={() => setShowForm(!showForm)}
-          className="bg-white border-none text-black px-6 py-2.5 text-[10px] font-black uppercase tracking-widest hover:bg-gray-200 transition-colors flex items-center gap-2"
+          className="bg-[var(--accent)] border-none text-white px-6 py-2.5 text-sm font-semibold rounded-md shadow-sm hover:bg-[var(--accent-hover)] transition-colors flex items-center gap-2 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-dark)]"
         >
-          {showForm ? 'Cancel' : <><Plus size={14} /> Add Project</>}
+          {showForm ? 'Cancel' : <><Plus size={16} aria-hidden="true" /> Add Project</>}
         </button>
       </header>
 
       {showForm && (
-        <form onSubmit={handleSubmit} className="bg-[#0a0a0a] border border-[#222] p-8 space-y-6">
+        <form onSubmit={handleSubmit} className="bg-[var(--panel-bg)] border border-[var(--panel-border)] rounded-xl shadow-sm p-8 space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-[10px] font-mono tracking-widest uppercase text-[#888] mb-2">Project Name</label>
+              <label htmlFor="project-name" className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-2">Project Name</label>
               <input
+                id="project-name"
                 required
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full bg-[#000] border border-[#333] px-4 py-3 text-sm text-white font-mono focus:border-[#0f0] outline-none transition-colors"
+                className="w-full bg-[var(--bg-dark)] border border-[var(--panel-border)] rounded-md px-4 py-3 text-sm text-[var(--text-main)] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:border-[var(--accent)]"
                 placeholder="My Awesome AI App"
               />
             </div>
             <div>
-              <label className="block text-[10px] font-mono tracking-widest uppercase text-[#888] mb-2">Platform Engine</label>
+              <label htmlFor="platform" className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-2">Platform Engine</label>
               <input
+                id="platform"
                 required
                 type="text"
                 value={platform}
                 onChange={(e) => setPlatform(e.target.value)}
-                className="w-full bg-[#000] border border-[#333] px-4 py-3 text-sm text-white font-mono focus:border-[#0f0] outline-none transition-colors"
+                className="w-full bg-[var(--bg-dark)] border border-[var(--panel-border)] rounded-md px-4 py-3 text-sm text-[var(--text-main)] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:border-[var(--accent)]"
                 placeholder="e.g. Gemini, Codex, Vercel"
               />
             </div>
             <div className="md:col-span-2">
-              <label className="block text-[10px] font-mono tracking-widest uppercase text-[#888] mb-2">Published URL</label>
+              <label htmlFor="url" className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-2">Published URL</label>
               <input
+                id="url"
                 required
                 type="url"
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
-                className="w-full bg-[#000] border border-[#333] px-4 py-3 text-sm text-white font-mono focus:border-[#0f0] outline-none transition-colors"
+                className="w-full bg-[var(--bg-dark)] border border-[var(--panel-border)] rounded-md px-4 py-3 text-sm text-[var(--text-main)] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:border-[var(--accent)]"
                 placeholder="https://..."
               />
             </div>
             <div className="md:col-span-2">
-              <label className="block text-[10px] font-mono tracking-widest uppercase text-[#888] mb-2">Credentials / Setup Info (Optional)</label>
+              <label htmlFor="credentials" className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-2">Credentials / Setup Info (Optional)</label>
               <textarea
+                id="credentials"
                 value={credentials}
                 onChange={(e) => setCredentials(e.target.value)}
-                className="w-full bg-[#000] border border-[#333] px-4 py-3 text-sm text-white font-mono outline-none transition-colors h-24 resize-y"
-                style={{ borderColor: credentials ? primaryColor : undefined }}
+                className="w-full bg-[var(--bg-dark)] border border-[var(--panel-border)] rounded-md px-4 py-3 text-sm text-[var(--text-main)] font-mono outline-none transition-colors h-24 resize-y focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:border-[var(--accent)]"
                 placeholder="API Keys, Test Accounts, Admin Info..."
               />
             </div>
           </div>
-          <div className="flex justify-end pt-4">
-            <button type="submit" className="border-none text-black px-8 py-3 text-[10px] font-black uppercase tracking-widest transition-colors font-mono" style={{ backgroundColor: primaryColor }}>
+          <div className="flex justify-end pt-4 border-t border-[var(--panel-border)]">
+            <button type="submit" className="bg-[var(--accent)] text-white border-none px-8 py-3 text-sm font-semibold rounded-md shadow-sm transition-colors hover:bg-[var(--accent-hover)] focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--panel-bg)]">
               Save Project
             </button>
           </div>
@@ -172,35 +175,35 @@ export default function Dashboard() {
       )}
 
       {loading ? (
-        <div className="text-center py-20 text-xs font-mono uppercase tracking-widest text-[#555]">Loading DB...</div>
+        <div className="text-center py-20 text-sm font-semibold uppercase tracking-wider text-[var(--text-muted)]">Loading DB...</div>
       ) : projects.length === 0 ? (
-        <div className="flex flex-col items-center justify-center p-20 text-center border border-dashed border-[#222]">
-          <Database size={32} className="text-[#333] mb-4" />
-          <h3 className="text-lg font-bold text-[#888]">No Records Found</h3>
-          <p className="text-xs font-mono uppercase text-[#555] mt-2">You haven't added any published projects yet.</p>
+        <div className="flex flex-col items-center justify-center p-20 text-center border border-dashed border-[var(--panel-border)] rounded-xl">
+          <Database size={32} className="text-[var(--panel-border)] mb-4" />
+          <h3 className="text-lg font-bold text-[var(--text-main)]">No Records Found</h3>
+          <p className="text-sm text-[var(--text-muted)] mt-2">You haven't added any published projects yet.</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
           {projects.map((proj) => (
-            <div key={proj.id} className="group border border-[#222] bg-[#050505] hover:border-[#444] transition-colors flex flex-col justify-between p-6">
+            <div key={proj.id} className="group border border-[var(--panel-border)] bg-[var(--panel-bg)] rounded-xl hover:border-[var(--text-muted)] transition-colors flex flex-col justify-between p-6 shadow-sm">
                <div>
                  <div className="flex justify-between items-start mb-4">
                    <div className="flex items-center gap-2">
-                     <AppWindow size={16} style={{ color: primaryColor }} />
-                     <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#aaa]">{proj.platform}</span>
+                     <AppWindow size={16} className="text-[var(--accent)]" aria-hidden="true" />
+                     <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">{proj.platform}</span>
                    </div>
-                   <button onClick={() => handleDelete(proj.id)} className="text-[#444] hover:text-red-500 transition-colors opacity-0 group-hover:opacity-100">
-                     <Trash size={14} />
+                   <button onClick={() => handleDelete(proj.id)} className="text-[var(--panel-border)] hover:text-red-500 transition-colors opacity-0 group-hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-red-500 rounded" aria-label={`Delete ${proj.name}`}>
+                     <Trash size={16} aria-hidden="true" />
                    </button>
                  </div>
-                 <h3 className="text-xl font-bold mb-2 break-words">{proj.name}</h3>
-                 <a href={proj.url} target="_blank" rel="noreferrer" className="text-xs text-blue-400 font-mono break-all hover:underline">
+                 <h3 className="text-xl font-bold mb-2 break-words text-[var(--text-main)]">{proj.name}</h3>
+                 <a href={proj.url} target="_blank" rel="noreferrer" className="text-sm text-blue-400 break-all hover:underline focus-visible:ring-2 focus-visible:ring-blue-400 rounded outline-none">
                    {proj.url}
                  </a>
                  {proj.credentials && (
-                   <div className="mt-4 pt-4 border-t border-[#1a1a1a]">
-                     <span className="text-[10px] uppercase font-mono tracking-widest text-[#555] mb-2 block">Credentials</span>
-                     <p className="text-sm font-mono text-[#888] whitespace-pre-wrap">{proj.credentials}</p>
+                   <div className="mt-4 pt-4 border-t border-[var(--panel-border)]">
+                     <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-2 block">Credentials</span>
+                     <p className="text-sm font-mono text-[var(--text-main)] whitespace-pre-wrap">{proj.credentials}</p>
                    </div>
                  )}
                </div>
