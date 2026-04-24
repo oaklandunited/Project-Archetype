@@ -48,18 +48,17 @@ export function generateAgentsContent(config: AppConfig): GeneratedFile[] {
   const platforms = config.platforms || [];
   const needsGlobal = config.location === 'global' || config.location === 'mix';
   const needsProject = config.location === 'project' || config.location === 'mix';
+  const projectRoot = './my-project'; // Output to a standard repo directory for easy bash running
 
   // 1. Global / Default AGENTS.md
   if (needsGlobal) {
     files.push({
-      path: '~/.codex/AGENTS.md',
+      path: `~/AGENTS.md`,
       content: `# Global Agent Instructions\n\n${genericBody.trim()}\n`
     });
   }
 
   // 2. Project Directory Stack
-  const projectRoot = './my-project'; // Output to a standard repo directory for easy bash running
-
   if (needsProject) {
     // Standard AGENTS.md (read by Codex, Claude Code, Cursor, JetBrains, and many others)
     if (platforms.length > 0) {
@@ -118,6 +117,30 @@ export function generateAgentsContent(config: AppConfig): GeneratedFile[] {
       files.push({
         path: `${projectRoot}/.windsurfrules`,
         content: windsurfBody.trim() + '\n'
+      });
+    }
+
+    // Aider Mirror
+    if (platforms.includes('aider')) {
+      let aiderBody = `# Aider / Cline Instructions\n\n`;
+      aiderBody += `> Note: Aider shares global rules with other agents.\n\n`;
+      aiderBody += genericBody.trim() + '\n';
+      
+      files.push({
+        path: `${projectRoot}/.aider.conf.yml`,
+        content: `read: [\".aider.conf.yml\"]\n\n# System prompt instructions\nmessage: |\n${aiderBody.split('\\n').map(line => '  ' + line).join('\\n')}\n`
+      });
+    }
+
+    // Qodo Gen Mirror
+    if (platforms.includes('qodo')) {
+      let qodoBody = `# Qodo Gen Instructions\n\n`;
+      qodoBody += `> Note: Qodo shares global rules with other agents.\n\n`;
+      qodoBody += genericBody.trim() + '\n';
+      
+      files.push({
+        path: `${projectRoot}/.qodo/instructions`,
+        content: qodoBody.trim() + '\n'
       });
     }
 

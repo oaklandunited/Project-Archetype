@@ -31,6 +31,19 @@
         "updatedAt": { "type": "number", "format": "timestamp" }
       },
       "required": ["id", "userId", "name", "platform", "content", "createdAt", "updatedAt"]
+    },
+    "tenant": {
+      "title": "Tenant",
+      "description": "Global tenant configuration for white-labeling.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "appName": { "type": "string" },
+        "primaryColor": { "type": "string" },
+        "logoUrl": { "type": "string" },
+        "updatedAt": { "type": "number", "format": "timestamp" }
+      },
+      "required": ["id", "appName", "primaryColor", "logoUrl", "updatedAt"]
     }
   },
   "firestore": {
@@ -41,6 +54,10 @@
     "/skills/{skillId}": {
       "schema": { "$ref": "#/entities/skill" },
       "description": "Custom skills or agents created by users for specific platforms."
+    },
+    "/tenants/{tenantId}": {
+      "schema": { "$ref": "#/entities/tenant" },
+      "description": "Tenant configurations for white-labeling, accessible globally but only modifiable by the super admin."
     }
   }
 }

@@ -1,6 +1,6 @@
 {
-  "name": "",
-  "description": "",
+  "name": "Project Archetypes",
+  "description": "Multi-tenant platform to configure AI agents and generate customized markdown files (.cursorrules, AGENTS.md, etc.) dynamically. Includes GitHub Gist sync, specialized rule builders, and an AI chat guide.",
   "requestFramePermissions": [],
   "majorCapabilities": []
 }

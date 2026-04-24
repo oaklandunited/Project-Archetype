@@ -38,7 +38,7 @@ export default function Configurator() {
               Agent Toolbox Configurator
             </h1>
             <p className="text-xs leading-relaxed text-[var(--text-muted)] w-full block">
-              Modern AI coders (Copilot, Claude Code, Cursor, Codex) layer instructions by path hierarchy. Your answers will generate a tailored stack of <strong>AGENTS.md</strong>, <strong>copilot-instructions</strong>, and modular <strong>.prompt.md</strong> files.
+              Modern AI coders (Copilot, Claude Code, Cursor) layer instructions by path hierarchy. Your answers will generate a tailored stack of <strong>AGENTS.md</strong>, <strong>copilot-instructions</strong>, and modular <strong>.prompt.md</strong> files.
             </p>
           </header>
 
@@ -182,7 +182,7 @@ export default function Configurator() {
                       <label className="mb-3 block font-medium">Where should your rules live?</label>
                       <RadioGroup
                         options={[
-                          { value: 'global', label: 'Mostly Global', description: 'Apply everything universally via ~/.codex/AGENTS.md' },
+                          { value: 'global', label: 'Mostly Global', description: 'Apply everything universally via AGENTS.md' },
                           { value: 'project', label: 'Mostly Per-Project', description: 'Isolate instructions inside each specific project repository' },
                           { value: 'mix', label: 'A Mix of Both', description: 'Universal habits globally, overrides locally' },
                         ]}
@@ -191,7 +191,7 @@ export default function Configurator() {
                       />
                     </div>
                     <div>
-                      <label className="mb-3 block font-medium">When Codex edits code, optimize for:</label>
+                      <label className="mb-3 block font-medium">When the AI edits code, optimize for:</label>
                       <RadioGroup
                         options={[
                           { value: 'speed', label: 'Speed' },
@@ -408,7 +408,7 @@ export default function Configurator() {
                                 git: { ...config.git, commitMessage: e.target.value }
                               })}
                               className="w-full bg-transparent border border-[var(--panel-border)] p-3 text-[var(--text-main)] font-mono text-sm outline-none transition-colors focus:border-[var(--accent)]"
-                              placeholder="e.g. chore(ai): update Codex instructions"
+                              placeholder="e.g. chore(ai): update agent instructions"
                             />
                           </div>
                         )}

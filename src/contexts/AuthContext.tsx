@@ -4,6 +4,7 @@ import { auth, signInWithGoogle, logOut } from '../lib/firebase';
 
 interface AuthContextType {
   user: User | null;
+  isAdmin: boolean;
   loading: boolean;
   signIn: () => Promise<void>;
   signOut: () => Promise<void>;
@@ -11,6 +12,7 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType>({
   user: null,
+  isAdmin: false,
   loading: true,
   signIn: async () => {},
   signOut: async () => {}
@@ -28,8 +30,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return unsubscribe;
   }, []);
 
+  const isAdmin = user?.email === 'greggmaynard@gmail.com';
+
   return (
-    <AuthContext.Provider value={{ user, loading, signIn: signInWithGoogle, signOut: logOut }}>
+    <AuthContext.Provider value={{ user, isAdmin, loading, signIn: signInWithGoogle, signOut: logOut }}>
       {!loading && children}
     </AuthContext.Provider>
   );

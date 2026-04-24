@@ -44,7 +44,7 @@ export const INITIAL_CONFIG: AppConfig = {
   git: {
     action: 'none',
     commit: true,
-    commitMessage: 'chore(ai): configure Codex agent instructions',
+    commitMessage: 'chore(ai): configure Project Archetypes agent instructions',
     push: false,
   }
 };

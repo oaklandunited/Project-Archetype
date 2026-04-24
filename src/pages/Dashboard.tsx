@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
-import { collection, query, where, getDocs, addDoc, serverTimestamp, orderBy, deleteDoc, doc } from 'firebase/firestore';
+import { useTenant } from '../contexts/TenantContext';
+import { collection, query, where, getDocs, addDoc, serverTimestamp, deleteDoc, doc } from 'firebase/firestore';
 import { db } from '../lib/firebase';
 import { Database, Plus, AppWindow, Trash } from 'lucide-react';
 import { v4 as uuidv4 } from 'uuid';
@@ -18,6 +19,8 @@ interface Project {
 
 export default function Dashboard() {
   const { user } = useAuth();
+  const { tenant } = useTenant();
+  const primaryColor = tenant?.primaryColor || '#0f0';
   const [projects, setProjects] = useState<Project[]>([]);
   const [loading, setLoading] = useState(true);
   
@@ -154,13 +157,14 @@ export default function Dashboard() {
               <textarea
                 value={credentials}
                 onChange={(e) => setCredentials(e.target.value)}
-                className="w-full bg-[#000] border border-[#333] px-4 py-3 text-sm text-white font-mono focus:border-[#0f0] outline-none transition-colors h-24 resize-y"
+                className="w-full bg-[#000] border border-[#333] px-4 py-3 text-sm text-white font-mono outline-none transition-colors h-24 resize-y"
+                style={{ borderColor: credentials ? primaryColor : undefined }}
                 placeholder="API Keys, Test Accounts, Admin Info..."
               />
             </div>
           </div>
           <div className="flex justify-end pt-4">
-            <button type="submit" className="bg-[#0f0] border-none text-black px-8 py-3 text-[10px] font-black uppercase tracking-widest hover:bg-[#0c0] transition-colors">
+            <button type="submit" className="border-none text-black px-8 py-3 text-[10px] font-black uppercase tracking-widest transition-colors font-mono" style={{ backgroundColor: primaryColor }}>
               Save Project
             </button>
           </div>
@@ -182,7 +186,7 @@ export default function Dashboard() {
                <div>
                  <div className="flex justify-between items-start mb-4">
                    <div className="flex items-center gap-2">
-                     <AppWindow size={16} className="text-[#0f0]" />
+                     <AppWindow size={16} style={{ color: primaryColor }} />
                      <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#aaa]">{proj.platform}</span>
                    </div>
                    <button onClick={() => handleDelete(proj.id)} className="text-[#444] hover:text-red-500 transition-colors opacity-0 group-hover:opacity-100">
