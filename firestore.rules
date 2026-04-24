@@ -1,0 +1,81 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() { return request.resource.data; }
+    function existing() { return resource.data; }
+    function isSignedIn() { return request.auth != null; }
+
+    function isValidProject(data) {
+      return data.keys().hasAll(['userId', 'name', 'url', 'platform', 'createdAt', 'updatedAt']) &&
+             data.userId == request.auth.uid &&
+             data.name is string && data.name.size() > 0 && data.name.size() <= 200 &&
+             data.url is string && data.url.size() <= 1000 &&
+             data.platform is string && data.platform.size() <= 100 &&
+             data.createdAt == request.time &&
+             data.updatedAt == request.time &&
+             (data.get('credentials', '') is string && data.get('credentials', '').size() <= 2000);
+    }
+    
+    function isValidProjectUpdate(data) {
+       return data.keys().hasAll(['userId', 'name', 'url', 'platform', 'createdAt', 'updatedAt']) &&
+             data.userId == request.auth.uid &&
+             data.name is string && data.name.size() > 0 && data.name.size() <= 200 &&
+             data.url is string && data.url.size() <= 1000 &&
+             data.platform is string && data.platform.size() <= 100 &&
+             data.createdAt == existing().createdAt &&
+             data.updatedAt == request.time &&
+             (data.get('credentials', '') is string && data.get('credentials', '').size() <= 2000);
+    }
+
+    match /projects/{projectId} {
+      allow read: if isSignedIn() && isValidId(projectId) && existing().userId == request.auth.uid;
+      allow list: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn() && isValidId(projectId) && isValidProject(incoming()) && incoming().keys().hasOnly(['userId', 'name', 'url', 'platform', 'credentials', 'createdAt', 'updatedAt']);
+      allow update: if isSignedIn() && isValidId(projectId) && existing().userId == request.auth.uid && isValidProjectUpdate(incoming()) && (
+        incoming().diff(existing()).affectedKeys().hasOnly(['name', 'url', 'platform', 'credentials', 'updatedAt'])
+      );
+      allow delete: if isSignedIn() && isValidId(projectId) && existing().userId == request.auth.uid;
+    }
+
+    function isValidSkill(data) {
+      return data.keys().hasAll(['userId', 'name', 'platform', 'description', 'content', 'createdAt', 'updatedAt']) &&
+             data.userId == request.auth.uid &&
+             data.name is string && data.name.size() > 0 && data.name.size() <= 200 &&
+             data.platform is string && data.platform.size() <= 100 &&
+             data.description is string && data.description.size() <= 1000 &&
+             data.content is string && data.content.size() <= 50000 &&
+             data.createdAt == request.time &&
+             data.updatedAt == request.time;
+    }
+    
+    function isValidSkillUpdate(data) {
+      return data.keys().hasAll(['userId', 'name', 'platform', 'description', 'content', 'createdAt', 'updatedAt']) &&
+             data.userId == request.auth.uid &&
+             data.name is string && data.name.size() > 0 && data.name.size() <= 200 &&
+             data.platform is string && data.platform.size() <= 100 &&
+             data.description is string && data.description.size() <= 1000 &&
+             data.content is string && data.content.size() <= 50000 &&
+             data.createdAt == existing().createdAt &&
+             data.updatedAt == request.time;
+    }
+
+    match /skills/{skillId} {
+      allow read: if isSignedIn() && isValidId(skillId) && existing().userId == request.auth.uid;
+      allow list: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn() && isValidId(skillId) && isValidSkill(incoming()) && incoming().keys().hasOnly(['userId', 'name', 'platform', 'description', 'content', 'createdAt', 'updatedAt']);
+      allow update: if isSignedIn() && isValidId(skillId) && existing().userId == request.auth.uid && isValidSkillUpdate(incoming()) && (
+        incoming().diff(existing()).affectedKeys().hasOnly(['name', 'platform', 'description', 'content', 'updatedAt'])
+      );
+      allow delete: if isSignedIn() && isValidId(skillId) && existing().userId == request.auth.uid;
+    }
+  }
+}

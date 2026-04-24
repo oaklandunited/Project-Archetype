@@ -1,0 +1,46 @@
+{
+  "entities": {
+    "project": {
+      "title": "Project",
+      "description": "A published AI project.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "url": { "type": "string", "format": "uri" },
+        "platform": { "type": "string" },
+        "credentials": { "type": "string" },
+        "createdAt": { "type": "number", "format": "timestamp" },
+        "updatedAt": { "type": "number", "format": "timestamp" }
+      },
+      "required": ["id", "userId", "name", "url", "platform", "createdAt", "updatedAt"]
+    },
+    "skill": {
+      "title": "Skill",
+      "description": "A skill or agent configuration for a specific coding platform.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "platform": { "type": "string" },
+        "description": { "type": "string" },
+        "content": { "type": "string" },
+        "createdAt": { "type": "number", "format": "timestamp" },
+        "updatedAt": { "type": "number", "format": "timestamp" }
+      },
+      "required": ["id", "userId", "name", "platform", "content", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/project" },
+      "description": "Published AI projects stored by users."
+    },
+    "/skills/{skillId}": {
+      "schema": { "$ref": "#/entities/skill" },
+      "description": "Custom skills or agents created by users for specific platforms."
+    }
+  }
+}

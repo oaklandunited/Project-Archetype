@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Courier New", monospace;
+}
+
+:root {
+  --bg-dark: #050505;
+  --panel-bg: #111111;
+  --panel-border: #333333;
+  --text-main: #f0f0f0;
+  --text-muted: #666666;
+  --accent: #00ff88;
+  --accent-hover: #00cc6a;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar styling for code blocks and main window */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--panel-border);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
