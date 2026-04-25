@@ -11,7 +11,7 @@ interface Message {
 
 export function Chatbot() {
   const { tenant } = useTenant();
-  const primaryColor = tenant?.primaryColor || "#0f0";
+  const primaryColor = tenant?.primaryColor || "var(--accent)";
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
     {

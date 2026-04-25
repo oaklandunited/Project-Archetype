@@ -16,10 +16,37 @@ interface Skill {
   updatedAt: any;
 }
 
+const INITIAL_TEMPLATES = [
+  {
+    name: "Supabase Auth Security",
+    platform: "Cursor IDE",
+    description: "Strict RLS and Auth rules for Supabase implementations.",
+    content: "# Supabase Auth Security\n\n1. ALWAYS use safe RLS policies when generating migrations.\n2. Never assume client side data is safe; protect routes via SSR auth checks.\n3. Verify session before any mutation."
+  },
+  {
+    name: "AGENTS.md Best Practices",
+    platform: "General / Universal",
+    description: "Standard AGENTS.md block for managing context.",
+    content: "# AGENTS.md Best Practices\n\n- Write code that is testable.\n- DO NOT output XML unless explicitly requested.\n- Keep function lengths under 50 lines.\n- Read AGENTS.md before proposing new architectural elements."
+  },
+  {
+    name: "React Performance Rules",
+    platform: "Windsurf",
+    description: "Ensures best practices for React render cycles.",
+    content: "# React Performance\n\n- ALWAYS use `useMemo` for expensive calculations.\n- NEVER place inline functions inside loops in render.\n- Keep useEffect dependencies strictly tied to primitives to avoid infinite loops."
+  },
+  {
+    name: "OpenClaw Persona Guide",
+    platform: "OpenClaw",
+    description: "Persona instructions to define boundaries for OpenClaw.",
+    content: "# Persona Boundaries\n\nYou are a stoic, principal-level engineer. You do not explain basic concepts unless asked. You prioritize security and speed. You speak plainly and ignore colloquialisms."
+  }
+];
+
 export default function Builder() {
   const { user } = useAuth();
   const { tenant } = useTenant();
-  const primaryColor = tenant?.primaryColor || '#0f0';
+  const primaryColor = tenant?.primaryColor || 'var(--accent)';
   const [skills, setSkills] = useState<Skill[]>([]);
   const [loading, setLoading] = useState(true);
   
@@ -27,6 +54,7 @@ export default function Builder() {
   const [showForm, setShowForm] = useState(false);
   const [name, setName] = useState('');
   const [platform, setPlatform] = useState('');
+  const [scope, setScope] = useState('');
   const [description, setDescription] = useState('');
   const [content, setContent] = useState('');
   
@@ -80,13 +108,14 @@ export default function Builder() {
         userId: user.uid,
         name,
         platform,
+        scope,
         description,
         content,
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp()
       });
       setShowForm(false);
-      setName(''); setPlatform(''); setDescription(''); setContent('');
+      setName(''); setPlatform(''); setScope(''); setDescription(''); setContent('');
       fetchSkills();
     } catch (error) {
       console.error("Error adding skill", error);
@@ -218,6 +247,18 @@ export default function Builder() {
               </select>
             </div>
             <div className="md:col-span-2">
+              <label htmlFor="scope" className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-2">Context Scope (Directory Target)</label>
+              <input
+                id="scope"
+                type="text"
+                value={scope}
+                onChange={(e) => setScope(e.target.value)}
+                className="w-full bg-[var(--bg-dark)] border border-[var(--panel-border)] rounded-md px-4 py-3 text-sm text-[var(--text-main)] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:border-[var(--accent)] font-mono"
+                placeholder="e.g. /src/api/** or /frontend/components"
+              />
+              <p className="mt-1 text-xs text-[var(--text-muted)]">Optional: Restrict these rules to load only when working in specific directories.</p>
+            </div>
+            <div className="md:col-span-2">
               <label htmlFor="description" className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-2">Brief Description</label>
               <input
                 id="description"
@@ -249,6 +290,32 @@ export default function Builder() {
         </form>
       )}
 
+      {!showForm && (
+        <div className="mb-10">
+          <h3 className="text-sm font-bold uppercase tracking-wider text-[var(--text-muted)] mb-4">Initialize From Template</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {INITIAL_TEMPLATES.map((tmpl, idx) => (
+              <button
+                key={idx}
+                onClick={() => {
+                  setName(tmpl.name);
+                  setPlatform(tmpl.platform);
+                  setDescription(tmpl.description);
+                  setContent(tmpl.content);
+                  setShowForm(true);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="bg-[var(--panel-bg)] border border-[var(--panel-border)] p-4 rounded-lg text-left hover:border-[var(--accent)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] cursor-pointer group shadow-sm hover:-translate-y-1 transform duration-200"
+              >
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--accent)] mb-1">{tmpl.platform}</p>
+                <h4 className="text-sm font-bold text-white mb-2 group-hover:text-[var(--accent)] transition-colors">{tmpl.name}</h4>
+                <p className="text-xs text-[var(--text-muted)] line-clamp-2">{tmpl.description}</p>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
       {loading ? (
         <div className="text-center py-20 text-sm font-semibold uppercase tracking-wider text-[var(--text-muted)]">Evaluating DB...</div>
       ) : skills.length === 0 ? (
@@ -267,6 +334,11 @@ export default function Builder() {
                      <Code2 size={16} className="text-[var(--accent)]" aria-hidden="true" />
                      <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">{skill.platform}</span>
                    </div>
+                   {(skill as any).scope && (
+                     <span className="text-[10px] font-mono px-2 py-1 bg-[var(--bg-dark)] border border-[var(--panel-border)] rounded-full text-[var(--accent)]">
+                       scope: {(skill as any).scope}
+                     </span>
+                   )}
                  </div>
                  <h3 className="text-xl font-bold mb-2 text-[var(--text-main)]">{skill.name}</h3>
                  <p className="text-sm text-[var(--text-muted)] mb-4">{skill.description}</p>
@@ -284,13 +356,13 @@ export default function Builder() {
                      aria-label={`Publish ${skill.name} to GitHub Gist`}
                    >
                      {publishingId === skill.id ? (
-                       <svg className="animate-spin h-4 w-4 text-[#888]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                       <svg className="animate-spin h-4 w-4 text-[var(--text-muted)]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                        </svg>
                      ) : <Github size={16} />}
                    </button>
-                   <button onClick={() => handleDelete(skill.id)} className="text-[#444] hover:text-red-500 transition-colors p-2 focus-visible:ring-2 focus-visible:ring-red-500 rounded" title="Delete Skill" aria-label={`Delete skill ${skill.name}`}>
+                   <button onClick={() => handleDelete(skill.id)} className="text-[var(--panel-border)] hover:text-red-500 transition-colors p-2 focus-visible:ring-2 focus-visible:ring-red-500 rounded" title="Delete Skill" aria-label={`Delete skill ${skill.name}`}>
                      <Trash size={16} aria-hidden="true" />
                    </button>
                </div>

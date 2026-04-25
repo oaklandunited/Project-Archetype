@@ -26,7 +26,7 @@ function Sidebar() {
   }, [tenant?.primaryColor]);
 
   const navItems = [
-    { path: '/app', label: 'Configurator', icon: <TerminalSquare size={18} /> },
+    { path: '/app', label: 'Onboarding', icon: <TerminalSquare size={18} /> },
     { path: '/app/projects', label: 'AI Projects', icon: <Database size={18} /> },
     { path: '/app/builder', label: 'Skill Builder', icon: <Wrench size={18} /> },
   ];

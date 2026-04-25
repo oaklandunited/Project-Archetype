@@ -7,14 +7,14 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Settings, Sparkles, TerminalSquare, AlertTriangle, Workflow } from 'lucide-react';
 import { AppConfig, INITIAL_CONFIG } from '../types';
-import { RadioGroup, CheckboxGroup, TagInput, TextArea } from '../components/FormElements';
+import { Select, CheckboxGroup, TagInput, TextArea } from '../components/FormElements';
 import { CodeBlock } from '../components/CodeBlock';
 import { generateAgentsContent, GeneratedFile } from '../utils/generator';
 
-type Step = 'projects' | 'behaviors' | 'boundaries' | 'specialized' | 'git' | 'result';
+type Step = 'identity' | 'expertise' | 'preferences' | 'stack' | 'architecture' | 'result';
 
 export default function Configurator() {
-  const [step, setStep] = useState<Step>('projects');
+  const [step, setStep] = useState<Step>('identity');
   const [config, setConfig] = useState<AppConfig>(INITIAL_CONFIG);
   const [results, setResults] = useState<GeneratedFile[]>([]);
 
@@ -23,7 +23,7 @@ export default function Configurator() {
     setStep('result');
   };
 
-  const currentStepIndex = ['projects', 'behaviors', 'boundaries', 'specialized', 'git', 'result'].indexOf(step);
+  const currentStepIndex = ['identity', 'expertise', 'preferences', 'stack', 'architecture', 'result'].indexOf(step);
 
   return (
     <div className="min-h-screen bg-[var(--bg-dark)] lg:overflow-hidden relative flex flex-col lg:grid lg:grid-cols-[320px_1fr]">
@@ -44,7 +44,7 @@ export default function Configurator() {
 
           {step !== 'result' && (
             <div className="mt-10 flex lg:flex-col lg:-ml-0 justify-start gap-4 lg:gap-6 flex-wrap">
-              {['Project Archetypes', 'Agent Behaviors', 'Guardrails', 'Specialized Rules', 'Git Options'].map((label, i) => (
+              {['Identity', 'Expertise', 'Preferences', 'Stack', 'Architecture'].map((label, i) => (
                 <div
                   key={i}
                   className={`flex flex-col transition-opacity ${
@@ -66,11 +66,11 @@ export default function Configurator() {
       <div className="relative p-6 sm:p-12 lg:p-20 overflow-y-auto w-full lg:max-h-screen">
         <header className="mb-10 lg:mb-16">
           <h1 className="text-5xl sm:text-[60px] md:text-[84px] font-black leading-[0.9] tracking-[-0.04em] uppercase m-0">
-            {step === 'projects' && <>PROJECT<br/><span className="text-[var(--accent)]">ARCHETYPES</span></>}
-            {step === 'behaviors' && <>AGENT<br/><span className="text-[var(--accent)]">BEHAVIORS</span></>}
-            {step === 'boundaries' && <>SYSTEM<br/><span className="text-[var(--accent)]">BOUNDARIES</span></>}
-            {step === 'specialized' && <>SPECIAL<br/><span className="text-[var(--accent)]">RULES</span></>}
-            {step === 'git' && <>VERSION<br/><span className="text-[var(--accent)]">CONTROL</span></>}
+            {step === 'identity' && <>YOUR<br/><span className="text-[var(--accent)]">IDENTITY</span></>}
+            {step === 'expertise' && <>YOUR<br/><span className="text-[var(--accent)]">EXPERTISE</span></>}
+            {step === 'preferences' && <>YOUR<br/><span className="text-[var(--accent)]">PREFERENCES</span></>}
+            {step === 'stack' && <>YOUR<br/><span className="text-[var(--accent)]">TECH STACK</span></>}
+            {step === 'architecture' && <>YOUR<br/><span className="text-[var(--accent)]">ARCHITECTURE</span></>}
             {step === 'result' && <>CONFIG<br/><span className="text-[var(--accent)]">GENERATED</span></>}
           </h1>
         </header>
@@ -78,9 +78,9 @@ export default function Configurator() {
         <div className="bg-transparent rounded-none border-none p-0 sm:p-0 shadow-none">
           <AnimatePresence mode="wait">
             
-            {step === 'projects' && (
+            {step === 'identity' && (
               <motion.div
-                key="projects"
+                key="identity"
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -20 }}
@@ -88,74 +88,41 @@ export default function Configurator() {
               >
                 <div>
                   <h2 className="mb-10 text-2xl font-light text-white">
-                    <span className="font-mono text-xs text-[var(--accent)] mb-4 block uppercase tracking-widest">// STEP_01_PROJECTS</span>
-                    What are the main kinds of projects you build?
+                    <span className="font-mono text-xs text-[var(--accent)] mb-4 block uppercase tracking-widest">// STEP_01_IDENTITY</span>
+                    Who are you?
                   </h2>
                   <div className="space-y-6">
                     <div>
-                      <label className="mb-3 block font-medium">Which AI agents/platforms do you use?</label>
-                      <CheckboxGroup
+                      <label className="mb-3 block font-medium">What is your name or alias?</label>
+                      <input
+                        type="text"
+                        value={config.coderName}
+                        onChange={(e) => setConfig({ ...config, coderName: e.target.value })}
+                        placeholder="e.g. Acid Burn, zero cool, or just Gregg"
+                        className="w-full bg-transparent border border-[var(--panel-border)] p-4 text-[var(--text-main)] font-mono text-sm outline-none transition-colors focus:border-[var(--accent)] rounded"
+                      />
+                    </div>
+                    <div>
+                      <label className="mb-3 block font-medium">What is your primary role?</label>
+                      <Select
                         options={[
-                          { value: 'codex', label: 'Codex (CLI/Native)' },
-                          { value: 'copilot', label: 'GitHub Copilot' },
-                          { value: 'claude', label: 'Claude Code' },
-                          { value: 'cursor', label: 'Cursor / Zed' },
-                          { value: 'windsurf', label: 'Windsurf' },
-                          { value: 'jetbrains', label: 'JetBrains AI' },
-                          { value: 'antigravity', label: 'Anti-Gravity (Google AI)' },
-                          { value: 'replit', label: 'Replit Agent' },
-                          { value: 'lovable', label: 'Lovable' },
-                          { value: 'genspark', label: 'Genspark' },
-                          { value: 'aider', label: 'Aider / Cline' },
-                          { value: 'qodo', label: 'Qodo Gen' },
-                          { value: 'openclaw', label: 'OpenClaw' },
+                          { value: 'frontend', label: 'Frontend Engineer', description: 'React, Vue, UI/UX focus' },
+                          { value: 'backend', label: 'Backend Engineer', description: 'APIs, Databases, Infrastructure' },
+                          { value: 'fullstack', label: 'Fullstack Engineer', description: 'End-to-end development' },
+                          { value: 'devops', label: 'DevOps & Cloud', description: 'CI/CD, Kubernetes, AWS' },
+                          { value: 'data', label: 'Data / ML Engineer', description: 'Pipelines, Python, AI models' },
+                          { value: 'mobile', label: 'Mobile Developer', description: 'iOS, Android, React Native' },
+                          { value: 'ai', label: 'AI Engineer', description: 'Agents, Prompt Engineering' },
                         ]}
-                        values={config.platforms || []}
-                        onChange={(v) => setConfig({ ...config, platforms: v as any })}
-                      />
-                    </div>
-                    <div>
-                      <label className="mb-3 block font-medium">What are the main kinds of projects you build?</label>
-                      <CheckboxGroup
-                        options={[
-                          { value: 'fullstack', label: 'Full-stack web apps' },
-                          { value: 'backend', label: 'API / Microservices' },
-                          { value: 'mobile', label: 'Mobile Apps (React Native/Flutter)' },
-                          { value: 'ai', label: 'AI/Automation Agents' },
-                          { value: 'data', label: 'Data Science / ML' },
-                          { value: 'game', label: 'Game Development' },
-                          { value: 'wp', label: 'WordPress plugins/themes' },
-                          { value: 'client', label: 'Client marketing sites' },
-                          { value: 'devops', label: 'DevOps/server' },
-                          { value: 'other', label: 'Other/Misc' },
-                        ]}
-                        values={config.projectTypes}
-                        onChange={(v) => setConfig({ ...config, projectTypes: v as any })}
-                      />
-                    </div>
-                    <div>
-                      <label className="mb-3 block font-medium">Preferred tools & package managers</label>
-                      <TagInput
-                        tags={config.tools}
-                        onChange={(v) => setConfig({ ...config, tools: v })}
-                        suggestedTags={['npm', 'pnpm', 'yarn', 'bun', 'composer', 'wp-cli', 'docker-compose', 'uv', 'pip', 'poetry']}
-                        placeholder="e.g. pnpm, docker-compose"
-                      />
-                    </div>
-                    <div>
-                      <label className="mb-3 block font-medium">Standard test/lint commands</label>
-                      <TagInput
-                        tags={config.testStack}
-                        onChange={(v) => setConfig({ ...config, testStack: v })}
-                        suggestedTags={['npm run lint', 'npm test', 'pnpm typecheck', 'eslint', 'phpcs', 'vitest']}
-                        placeholder="e.g. npm run lint"
+                        value={config.role}
+                        onChange={(v) => setConfig({ ...config, role: v as any })}
                       />
                     </div>
                   </div>
                 </div>
                 <div className="flex justify-end pt-8 border-t border-[var(--panel-border)]">
                   <button
-                    onClick={() => setStep('behaviors')}
+                    onClick={() => setStep('expertise')}
                     className="bg-[var(--accent)] border-none text-white px-12 py-3 text-sm font-semibold rounded hover:bg-[var(--accent-hover)] transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-dark)] shadow-sm"
                   >
                     Next Step
@@ -164,9 +131,9 @@ export default function Configurator() {
               </motion.div>
             )}
 
-            {step === 'behaviors' && (
+            {step === 'expertise' && (
               <motion.div
-                key="behaviors"
+                key="expertise"
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -20 }}
@@ -174,111 +141,46 @@ export default function Configurator() {
               >
                 <div>
                   <h2 className="mb-10 text-2xl font-light text-white">
-                    <span className="font-mono text-xs text-[var(--accent)] mb-4 block uppercase tracking-widest">// STEP_02_BEHAVIORS</span>
-                    How should the agent behave?
+                    <span className="font-mono text-xs text-[var(--accent)] mb-4 block uppercase tracking-widest">// STEP_02_EXPERTISE</span>
+                    Your Expertise & Persona
                   </h2>
                   <div className="space-y-6">
                     <div>
-                      <label className="mb-3 block font-medium">Where should your rules live?</label>
-                      <RadioGroup
+                      <label className="mb-3 block font-medium">What is your skill level?</label>
+                      <Select
                         options={[
-                          { value: 'global', label: 'Mostly Global', description: 'Apply everything universally via AGENTS.md' },
-                          { value: 'project', label: 'Mostly Per-Project', description: 'Isolate instructions inside each specific project repository' },
-                          { value: 'mix', label: 'A Mix of Both', description: 'Universal habits globally, overrides locally' },
+                          { value: 'junior', label: 'Junior / Learning', description: 'Explain concepts thoroughly.' },
+                          { value: 'mid', label: 'Mid-Level', description: 'Give me standard best practices.' },
+                          { value: 'senior', label: 'Senior', description: 'Assume I know the basics. Focus on architecture.' },
+                          { value: 'staff', label: 'Staff / Principal', description: 'Hyper-terse. Focus on edge cases and scaling.' },
                         ]}
-                        value={config.location}
-                        onChange={(v) => setConfig({ ...config, location: v as any })}
+                        value={config.skillLevel}
+                        onChange={(v) => setConfig({ ...config, skillLevel: v as any })}
                       />
                     </div>
                     <div>
-                      <label className="mb-3 block font-medium">When the AI edits code, optimize for:</label>
-                      <RadioGroup
+                      <label className="mb-3 block font-medium">How should the AI communicate with you?</label>
+                      <Select
                         options={[
-                          { value: 'speed', label: 'Speed' },
-                          { value: 'safety', label: 'Safety & Predictability' },
-                          { value: 'minimal_diffs', label: 'Minimal Diffs' },
-                          { value: 'full_file', label: 'Full File Rewrites' },
-                          { value: 'readability', label: 'Readability / Maintainability' },
-                          { value: 'prod_ready', label: 'Production Readiness' },
+                          { value: 'terse', label: 'Terse & Direct', description: 'Just the code. No apologies, no yapping.' },
+                          { value: 'pedagogic', label: 'Pedagogic', description: 'Explain the "why" behind the code.' },
+                          { value: 'conversational', label: 'Conversational', description: 'Friendly and collaborative.' },
                         ]}
-                        value={config.priority}
-                        onChange={(v) => setConfig({ ...config, priority: v as any })}
-                      />
-                    </div>
-                    <div>
-                      <label className="mb-3 block font-medium">Editing Strategy (Patch vs Full-file)</label>
-                      <RadioGroup
-                        options={[
-                          { value: 'patch', label: 'Always Patch', description: 'Minimal file diffs across all files to save context window' },
-                          { value: 'full_file', label: 'Always Complete File', description: 'Never output partial patches to prevent copy-paste errors' },
-                          { value: 'smart', label: 'Smart Context', description: 'Full output for JSON/Config, patches for code' },
-                        ]}
-                        value={config.editPref}
-                        onChange={(v) => setConfig({ ...config, editPref: v as any })}
-                      />
-                    </div>
-                  </div>
-                </div>
-                    <div className="flex justify-between pt-4">
-                  <button
-                    onClick={() => setStep('projects')}
-                    className="bg-[var(--panel-bg)] border border-[var(--panel-border)] text-[var(--text-muted)] px-8 py-3 text-sm font-semibold rounded hover:text-white hover:border-[var(--accent)] transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-dark)] shadow-sm"
-                  >
-                    Back
-                  </button>
-                  <button
-                    onClick={() => setStep('boundaries')}
-                    className="bg-[var(--accent)] border-none text-white px-12 py-3 text-sm font-semibold rounded hover:bg-[var(--accent-hover)] transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-dark)] shadow-sm"
-                  >
-                    Next Step
-                  </button>
-                </div>
-              </motion.div>
-            )}
-
-            {step === 'boundaries' && (
-              <motion.div
-                key="boundaries"
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -20 }}
-                className="space-y-8"
-              >
-                <div>
-                  <h2 className="mb-10 text-2xl font-light text-white">
-                    <span className="font-mono text-xs text-[var(--accent)] mb-4 block uppercase tracking-widest">// STEP_03_BOUNDARIES</span>
-                    Guardrails & Boundaries
-                  </h2>
-                  <div className="space-y-6">
-                    <div>
-                      <label className="mb-3 block font-medium">Always do before finishing work</label>
-                      <p className="mb-3 text-sm text-[var(--text-muted)]">Instruct the agent what checks to perform before completing a task.</p>
-                      <TagInput
-                        tags={config.alwaysDo}
-                        onChange={(v) => setConfig({ ...config, alwaysDo: v })}
-                        suggestedTags={['run tests', 'run lint', 'summarize changes', 'ask before installing deps', 'verify types']}
-                      />
-                    </div>
-                    <div>
-                      <label className="mb-3 block font-medium">Never do without asking first</label>
-                      <p className="mb-3 text-sm text-[var(--text-muted)]">Establish hard limits on what the agent can modify automatically.</p>
-                      <TagInput
-                        tags={config.neverDo}
-                        onChange={(v) => setConfig({ ...config, neverDo: v })}
-                        suggestedTags={['install packages', 'change env files', 'alter deployment config', 'run destructive commands', 'update WP database']}
+                        value={config.tone}
+                        onChange={(v) => setConfig({ ...config, tone: v as any })}
                       />
                     </div>
                   </div>
                 </div>
                 <div className="flex justify-between pt-4">
                   <button
-                    onClick={() => setStep('behaviors')}
+                    onClick={() => setStep('identity')}
                     className="bg-[var(--panel-bg)] border border-[var(--panel-border)] text-[var(--text-muted)] px-8 py-3 text-sm font-semibold rounded hover:text-white hover:border-[var(--accent)] transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-dark)] shadow-sm"
                   >
                     Back
                   </button>
                   <button
-                    onClick={() => setStep('specialized')}
+                    onClick={() => setStep('preferences')}
                     className="bg-[var(--accent)] border-none text-white px-12 py-3 text-sm font-semibold rounded hover:bg-[var(--accent-hover)] transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-dark)] shadow-sm"
                   >
                     Next Step
@@ -287,9 +189,9 @@ export default function Configurator() {
               </motion.div>
             )}
 
-            {step === 'specialized' && (
+            {step === 'preferences' && (
               <motion.div
-                key="specialized"
+                key="preferences"
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -20 }}
@@ -297,51 +199,150 @@ export default function Configurator() {
               >
                 <div>
                   <h2 className="mb-10 text-2xl font-light text-white">
-                    <span className="font-mono text-xs text-[var(--accent)] mb-4 block uppercase tracking-widest">// STEP_04_SPECIALIZED</span>
-                    Specialized Rules
+                    <span className="font-mono text-xs text-[var(--accent)] mb-4 block uppercase tracking-widest">// STEP_03_PREFERENCES</span>
+                    Your Coding Preferences
                   </h2>
                   <div className="space-y-6">
-                    {(config.projectTypes.length === 0 || config.projectTypes.includes('wp')) && (
-                      <div>
-                        <label className="mb-3 block font-medium">WordPress specific rules</label>
-                        <TagInput
-                          tags={config.wpRules}
-                          onChange={(v) => setConfig({ ...config, wpRules: v })}
-                          suggestedTags={['Respect plugin architecture', 'Avoid editing vendor files', 'Preserve hooks/filters', 'Follow WP standards']}
-                        />
-                      </div>
-                    )}
-                    
-                    {(config.projectTypes.length === 0 || config.projectTypes.includes('ai')) && (
-                      <div>
-                        <label className="mb-3 block font-medium">AI/Agent specific rules</label>
-                        <TagInput
-                          tags={config.aiRules}
-                          onChange={(v) => setConfig({ ...config, aiRules: v })}
-                          suggestedTags={['Prefer .env.example updates', 'Keep providers clean', 'Do not hardcode API Keys', 'Log clearly']}
-                        />
-                      </div>
-                    )}
-
                     <div>
-                      <label className="mb-3 block font-medium">Anything else?</label>
+                      <label className="mb-3 block font-medium">Code Commenting Style</label>
+                      <Select
+                        options={[
+                          { value: 'everything', label: 'Comment Everything', description: 'JSDoc for functions, inline comments for logic.' },
+                          { value: 'why_only', label: 'Only "Why"', description: 'Comment only complex logic or reasoning. Code should be self-documenting.' },
+                          { value: 'none', label: 'No Comments', description: 'Minimal to no comments unless requested.' },
+                        ]}
+                        value={config.commentStyle}
+                        onChange={(v) => setConfig({ ...config, commentStyle: v as any })}
+                      />
+                    </div>
+                    <div>
+                      <label className="mb-3 block font-medium">Error Handling Strategy</label>
+                      <Select
+                        options={[
+                          { value: 'fail_fast', label: 'Fail Fast', description: 'Throw early with clear, specific error messages.' },
+                          { value: 'graceful', label: 'Graceful Degradation', description: 'Try/catch blocks with fallbacks. Never crash.' },
+                          { value: 'log_heavy', label: 'Log Heavy', description: 'Extensive logging to monitoring systems.' },
+                        ]}
+                        value={config.errorStrategy}
+                        onChange={(v) => setConfig({ ...config, errorStrategy: v as any })}
+                      />
+                    </div>
+                    <div>
+                      <label className="mb-3 block font-medium">Testing Philosophy</label>
+                      <Select
+                        options={[
+                          { value: 'Pragmatic tests focusing on critical paths.', label: 'Pragmatic', description: 'Test critical paths. Don\'t test trivial UI components.' },
+                          { value: 'Strict TDD. 100% code coverage.', label: 'TDD', description: 'Write tests before code. Enforce high coverage.' },
+                          { value: 'Rely primarily on manual testing and end-to-end user flows.', label: 'Manual/E2E', description: 'Less unit tests, more high level flows.' },
+                        ]}
+                        value={config.testingPhilosophy}
+                        onChange={(v) => setConfig({ ...config, testingPhilosophy: v.toString() })}
+                      />
+                    </div>
+                  </div>
+                </div>
+                <div className="flex justify-between pt-4">
+                  <button
+                    onClick={() => setStep('expertise')}
+                    className="bg-[var(--panel-bg)] border border-[var(--panel-border)] text-[var(--text-muted)] px-8 py-3 text-sm font-semibold rounded hover:text-white hover:border-[var(--accent)] transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-dark)] shadow-sm"
+                  >
+                    Back
+                  </button>
+                  <button
+                    onClick={() => setStep('stack')}
+                    className="bg-[var(--accent)] border-none text-white px-12 py-3 text-sm font-semibold rounded hover:bg-[var(--accent-hover)] transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-dark)] shadow-sm"
+                  >
+                    Next Step
+                  </button>
+                </div>
+              </motion.div>
+            )}
+
+            {step === 'stack' && (
+              <motion.div
+                key="stack"
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                className="space-y-8"
+              >
+                <div>
+                  <h2 className="mb-10 text-2xl font-light text-white">
+                    <span className="font-mono text-xs text-[var(--accent)] mb-4 block uppercase tracking-widest">// STEP_04_STACK</span>
+                    Your Tech Stack & Tools
+                  </h2>
+                  <div className="space-y-6">
+                    <div>
+                      <label className="mb-3 block font-medium">Primary Languages</label>
+                      <TagInput
+                        tags={config.languages}
+                        onChange={(v) => setConfig({ ...config, languages: v })}
+                        suggestedTags={['TypeScript', 'JavaScript', 'Python', 'Go', 'Rust', 'Java', 'C#', 'SQL', 'Bash']}
+                        placeholder="e.g. TypeScript, Python"
+                      />
+                    </div>
+                    <div>
+                      <label className="mb-3 block font-medium">Preferred Frameworks & Libraries</label>
+                      <TagInput
+                        tags={config.frameworks}
+                        onChange={(v) => setConfig({ ...config, frameworks: v })}
+                        suggestedTags={['React', 'Next.js', 'Vue', 'Django', 'FastAPI', 'Express', 'TailwindCSS', 'shadcn/ui', 'GraphQL']}
+                        placeholder="e.g. React, TailwindCSS, Express"
+                      />
+                    </div>
+                    <div>
+                      <label className="mb-3 block font-medium">Preferred Tools (Linters, Test Runners, PMs)</label>
+                      <TagInput
+                        tags={config.tools}
+                        onChange={(v) => setConfig({ ...config, tools: v })}
+                        suggestedTags={['pnpm', 'npm', 'yarn', 'bun', 'eslint', 'prettier', 'jest', 'vitest', 'pytest', 'docker', 'git']}
+                        placeholder="e.g. pnpm, docker, vitest"
+                      />
+                    </div>
+                    <div>
+                      <label className="mb-3 block font-medium">Which AI assistants do you primarily use?</label>
+                      <CheckboxGroup
+                        options={[
+                          { value: 'copilot', label: 'GitHub Copilot' },
+                          { value: 'claude', label: 'Claude Code' },
+                          { value: 'cursor', label: 'Cursor / Zed' },
+                          { value: 'windsurf', label: 'Windsurf' },
+                          { value: 'roo', label: 'Roo Code' },
+                          { value: 'continue', label: 'Continue.dev' },
+                          { value: 'bolt', label: 'Bolt.new' },
+                          { value: 'lovable', label: 'Lovable' },
+                          { value: 'antigravity', label: 'Anti-Gravity (Google AI)' },
+                          { value: 'aider', label: 'Aider' },
+                          { value: 'qodo', label: 'Qodo Gen' },
+                          { value: 'openclaw', label: 'OpenClaw' },
+                          { value: 'replit', label: 'Replit Agent' },
+                          { value: 'jetbrains', label: 'JetBrains AI' },
+                          { value: 'genspark', label: 'Genspark' },
+                          { value: 'codex', label: 'Codex (CLI/Native)' },
+                        ]}
+                        values={config.platforms || []}
+                        onChange={(v) => setConfig({ ...config, platforms: v as any })}
+                      />
+                    </div>
+                    <div>
+                      <label className="mb-3 block font-medium">Any other specific instructions?</label>
                       <TextArea
                         value={config.otherRules}
                         onChange={(v) => setConfig({ ...config, otherRules: v })}
-                        placeholder="Add any other unhandled instructions here..."
+                        placeholder="E.g. Always use function components. Never use semicolons."
                       />
                     </div>
                   </div>
                 </div>
                 <div className="flex justify-between pt-4">
                   <button
-                    onClick={() => setStep('boundaries')}
+                    onClick={() => setStep('preferences')}
                     className="bg-[var(--panel-bg)] border border-[var(--panel-border)] text-[var(--text-muted)] px-8 py-3 text-sm font-semibold rounded hover:text-white hover:border-[var(--accent)] transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-dark)] shadow-sm"
                   >
                     Back
                   </button>
                   <button
-                    onClick={() => setStep('git')}
+                    onClick={() => setStep('architecture')}
                     className="bg-[var(--accent)] border-none text-white px-12 py-3 text-sm font-semibold rounded hover:bg-[var(--accent-hover)] transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-dark)] shadow-sm"
                   >
                     Next Step
@@ -350,9 +351,9 @@ export default function Configurator() {
               </motion.div>
             )}
 
-            {step === 'git' && (
+            {step === 'architecture' && (
               <motion.div
-                key="git"
+                key="architecture"
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -20 }}
@@ -360,80 +361,55 @@ export default function Configurator() {
               >
                 <div>
                   <h2 className="mb-10 text-2xl font-light text-white">
-                    <span className="font-mono text-xs text-[var(--accent)] mb-4 block uppercase tracking-widest">// STEP_05_GIT</span>
-                    Git Repository Integration
+                    <span className="font-mono text-xs text-[var(--accent)] mb-4 block uppercase tracking-widest">// STEP_05_ARCHITECTURE</span>
+                    Codebase Architecture & Conventions
                   </h2>
                   <div className="space-y-6">
                     <div>
-                      <label className="mb-3 block font-medium">Git Integration Preference</label>
-                      <RadioGroup
-                        options={[
-                          { value: 'none', label: 'Do not generate Git commands', description: 'Just give me the files' },
-                          { value: 'existing', label: 'Add to an existing repository', description: 'Staging and committing in an existing project' },
-                          { value: 'init', label: 'Initialize a new repository', description: 'Create a new .git folder here' },
-                        ]}
-                        value={config.git.action}
-                        onChange={(v) => setConfig({
-                          ...config,
-                          git: { ...config.git, action: v as any }
-                        })}
+                      <label className="mb-3 block font-medium">Architecture Pattern</label>
+                      <input
+                        type="text"
+                        value={config.architecture}
+                        onChange={(e) => setConfig({ ...config, architecture: e.target.value })}
+                        placeholder="e.g. Next.js App Router, Clean Architecture, Feature-sliced"
+                        className="w-full bg-transparent border border-[var(--panel-border)] p-4 text-[var(--text-main)] font-mono text-sm outline-none transition-colors focus:border-[var(--accent)] rounded"
                       />
                     </div>
-                    
-                    {config.git.action !== 'none' && (
-                      <>
-                        <div>
-                          <label className="flex items-center space-x-3 cursor-pointer">
-                            <input
-                              type="checkbox"
-                              checked={config.git.commit}
-                              onChange={(e) => setConfig({
-                                ...config,
-                                git: { ...config.git, commit: e.target.checked }
-                              })}
-                              className="accent-[var(--accent)] w-5 h-5"
-                            />
-                            <span className="font-medium text-white">Stage and commit files automatically</span>
-                          </label>
-                        </div>
-                        
-                        {config.git.commit && (
-                          <div>
-                            <label className="mb-3 block font-medium">Commit Message</label>
-                            <input
-                              type="text"
-                              value={config.git.commitMessage}
-                              onChange={(e) => setConfig({
-                                ...config,
-                                git: { ...config.git, commitMessage: e.target.value }
-                              })}
-                              className="w-full bg-transparent border border-[var(--panel-border)] p-3 text-[var(--text-main)] font-mono text-sm outline-none transition-colors focus:border-[var(--accent)]"
-                              placeholder="e.g. chore(ai): update agent instructions"
-                            />
-                          </div>
-                        )}
-
-                        <div>
-                          <label className="flex items-center space-x-3 cursor-pointer">
-                            <input
-                              type="checkbox"
-                              checked={config.git.push}
-                              onChange={(e) => setConfig({
-                                ...config,
-                                git: { ...config.git, push: e.target.checked }
-                              })}
-                              className="accent-[var(--accent)] w-5 h-5"
-                            />
-                            <span className="font-medium text-white">Push to remote branch</span>
-                          </label>
-                        </div>
-                      </>
-                    )}
+                    <div>
+                      <label className="mb-3 block font-medium">Naming Conventions</label>
+                      <input
+                        type="text"
+                        value={config.namingConventions}
+                        onChange={(e) => setConfig({ ...config, namingConventions: e.target.value })}
+                        placeholder="e.g. camelCase vars, PascalCase components"
+                        className="w-full bg-transparent border border-[var(--panel-border)] p-4 text-[var(--text-main)] font-mono text-sm outline-none transition-colors focus:border-[var(--accent)] rounded"
+                      />
+                    </div>
+                    <div>
+                      <label className="mb-3 block font-medium">UI Design System & Practices</label>
+                      <input
+                        type="text"
+                        value={config.uiDesignSystem}
+                        onChange={(e) => setConfig({ ...config, uiDesignSystem: e.target.value })}
+                        placeholder="e.g. TailwindCSS, Mobile-first, Shadcn/ui"
+                        className="w-full bg-transparent border border-[var(--panel-border)] p-4 text-[var(--text-main)] font-mono text-sm outline-none transition-colors focus:border-[var(--accent)] rounded"
+                      />
+                    </div>
+                    <div>
+                      <label className="mb-3 block font-medium">Git Commit Standards</label>
+                      <input
+                        type="text"
+                        value={config.commitStandards}
+                        onChange={(e) => setConfig({ ...config, commitStandards: e.target.value })}
+                        placeholder="e.g. Conventional Commits"
+                        className="w-full bg-transparent border border-[var(--panel-border)] p-4 text-[var(--text-main)] font-mono text-sm outline-none transition-colors focus:border-[var(--accent)] rounded"
+                      />
+                    </div>
                   </div>
                 </div>
                 <div className="flex justify-between pt-4">
                   <button
-                    onClick={() => setStep('specialized')}
+                    onClick={() => setStep('stack')}
                     className="bg-[var(--panel-bg)] border border-[var(--panel-border)] text-[var(--text-muted)] px-8 py-3 text-sm font-semibold rounded hover:text-white hover:border-[var(--accent)] transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-dark)] shadow-sm"
                   >
                     Back
@@ -442,7 +418,7 @@ export default function Configurator() {
                     onClick={handleGenerate}
                     className="bg-[var(--accent)] border-none text-white px-12 py-3 text-sm font-semibold rounded hover:bg-[var(--accent-hover)] transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-dark)] shadow-sm"
                   >
-                    Generate Files
+                    Generate Identity Profile
                   </button>
                 </div>
               </motion.div>
@@ -474,11 +450,27 @@ export default function Configurator() {
                       </div>
                     ))}
                   </div>
+
+                  <div className="mt-12 p-6 border border-[var(--panel-border)] bg-[var(--panel-bg)] rounded flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div>
+                      <h4 className="font-bold text-white mb-1">Enforce Governance via Repository Sync</h4>
+                      <p className="text-sm text-[var(--text-muted)]">Don't copy and paste configurations manually. Commit these directly to your repository.</p>
+                    </div>
+                    <div className="flex gap-3">
+                      <button className="bg-[var(--panel-bg)] border border-[var(--panel-border)] text-white px-6 py-2 text-sm font-semibold rounded hover:border-[var(--accent)] transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]">
+                        Download ZIP
+                      </button>
+                      <button className="bg-[#2ea043] border border-[#rgba(240,246,252,0.1)] text-white px-6 py-2 text-sm font-semibold rounded hover:bg-[#2c974b] transition-colors shadow-sm focus-visible:outline-none flex items-center gap-2">
+                        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" data-view-component="true" className="fill-current"><path d="M7.177 3.073L9.573.677A.25.25 0 0110 .854v4.792a.25.25 0 01-.427.177L7.177 3.427a.25.25 0 010-.354zM3.75 2.5a.75.75 0 100 1.5.75.75 0 000-1.5zm-2.25.75a2.25 2.25 0 113 2.122v5.256a2.251 2.251 0 11-1.5 0V5.372A2.25 2.25 0 011.5 3.25zM11 2.5h-1V4h1a1 1 0 011 1v5.628a2.251 2.251 0 101.5 0V5A2.5 2.5 0 0011 2.5zm1 10.25a.75.75 0 111.5 0 .75.75 0 01-1.5 0zM3.75 12a.75.75 0 100 1.5.75.75 0 000-1.5z"></path></svg>
+                        Create GitHub PR
+                      </button>
+                    </div>
+                  </div>
                 </div>
 
                 <div className="flex justify-start pt-8">
                   <button
-                    onClick={() => setStep('projects')}
+                    onClick={() => setStep('identity')}
                     className="bg-[var(--panel-bg)] border border-[var(--panel-border)] text-[var(--text-muted)] px-8 py-3 text-sm font-semibold rounded hover:text-white hover:border-[var(--accent)] transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-dark)] shadow-sm"
                   >
                     Start Over

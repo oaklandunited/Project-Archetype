@@ -20,7 +20,7 @@ interface Project {
 export default function Dashboard() {
   const { user } = useAuth();
   const { tenant } = useTenant();
-  const primaryColor = tenant?.primaryColor || '#0f0';
+  const primaryColor = tenant?.primaryColor || 'var(--accent)';
   const [projects, setProjects] = useState<Project[]>([]);
   const [loading, setLoading] = useState(true);
   
