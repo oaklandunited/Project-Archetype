@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Mecoy Communications — Primary Wordmark (Navy on light background)
+  Use: header, business cards, light-bg applications.
+  Production note: convert <text> to outlined paths in Illustrator/Figma
+  before final deployment to guarantee rendering across systems.
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 360 100"
+     width="360"
+     height="100"
+     role="img"
+     aria-label="Mecoy Communications">
+  <title>Mecoy Communications</title>
+
+  <!-- Wordmark -->
+  <text x="0" y="62"
+        font-family="'Playfair Display', Georgia, 'Times New Roman', serif"
+        font-size="64"
+        font-weight="600"
+        letter-spacing="-1.2"
+        fill="#1A2B3C">Mecoy</text>
+
+  <!-- Tagline -->
+  <text x="2" y="88"
+        font-family="'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif"
+        font-size="11"
+        font-weight="500"
+        letter-spacing="3.5"
+        fill="#6E7A85">COMMUNICATIONS</text>
+</svg>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Mecoy Communications — Reversed Wordmark (Off-White on dark background)
+  Use: footer, dark-section CTAs, social profile cards.
+  Production note: convert <text> to outlined paths before final deployment.
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 360 100"
+     width="360"
+     height="100"
+     role="img"
+     aria-label="Mecoy Communications">
+  <title>Mecoy Communications</title>
+
+  <text x="0" y="62"
+        font-family="'Playfair Display', Georgia, 'Times New Roman', serif"
+        font-size="64"
+        font-weight="600"
+        letter-spacing="-1.2"
+        fill="#F7F5F1">Mecoy</text>
+
+  <text x="2" y="88"
+        font-family="'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif"
+        font-size="11"
+        font-weight="500"
+        letter-spacing="3.5"
+        fill="#A8B2BC">COMMUNICATIONS</text>
+</svg>

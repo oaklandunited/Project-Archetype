@@ -1,0 +1,333 @@
+/*
+Theme Name: Mecoy Communications
+Theme URI: https://mecoy.com
+Author: Mecoy Communications
+Author URI: https://mecoy.com
+Description: Hello Elementor child theme for Mecoy — minimalist editorial styling with a token-driven design system.
+Version: 1.0.0
+Template: hello-elementor
+Text Domain: mecoy
+Requires at least: 6.0
+Tested up to: 6.5
+Requires PHP: 7.4
+License: GPL v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+*/
+
+/* =========================================================
+ * 01 · Design Tokens — single source of truth
+ * ====================================================== */
+:root {
+  /* Color */
+  --mecoy-navy: #1A2B3C;
+  --mecoy-slate: #2F3E4E;
+  --mecoy-ink: #1A2B3C;
+  --mecoy-off-white: #F7F5F1;
+  --mecoy-paper: #FFFFFF;
+  --mecoy-hairline: #E5E2DC;
+  --mecoy-muted: #6E7A85;
+  --mecoy-placeholder: #A8B2BC;
+
+  /* Type */
+  --mecoy-font-display: "Playfair Display", Georgia, serif;
+  --mecoy-font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Motion */
+  --mecoy-ease: cubic-bezier(0.2, 0.6, 0.2, 1);
+  --mecoy-fast: 200ms;
+  --mecoy-base: 320ms;
+
+  /* Layout */
+  --mecoy-container: 1240px;
+  --mecoy-gutter: 48px;
+}
+
+/* =========================================================
+ * 02 · Base Resets
+ * ====================================================== */
+body {
+  font-family: var(--mecoy-font-body);
+  color: var(--mecoy-slate);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--mecoy-navy);
+  color: var(--mecoy-off-white);
+}
+
+.elementor-widget:not(:last-child) { margin-bottom: 0; }
+
+/* =========================================================
+ * 03 · Skip Link (a11y)
+ * ====================================================== */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 200;
+  padding: 12px 20px;
+  background: var(--mecoy-navy);
+  color: var(--mecoy-off-white);
+  text-decoration: none;
+  font: 500 13px/1 var(--mecoy-font-body);
+}
+.skip-link:focus { left: 16px; top: 16px; }
+
+/* =========================================================
+ * 04 · Header — apply class .mecoy-header to outer container
+ * ====================================================== */
+.mecoy-header {
+  transition: background-color var(--mecoy-base) var(--mecoy-ease),
+              box-shadow var(--mecoy-base) var(--mecoy-ease),
+              padding var(--mecoy-base) var(--mecoy-ease);
+}
+.mecoy-header.elementor-sticky--effects {
+  background-color: rgba(247, 245, 241, 0.92);
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  box-shadow: 0 1px 0 var(--mecoy-hairline);
+  padding-top: 16px !important;
+  padding-bottom: 16px !important;
+}
+
+.mecoy-header .elementor-item {
+  position: relative;
+  padding-block: 8px;
+}
+.mecoy-header .elementor-item::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--mecoy-base) var(--mecoy-ease);
+}
+.mecoy-header .elementor-item:hover::after,
+.mecoy-header .elementor-item-active::after { transform: scaleX(1); }
+
+/* =========================================================
+ * 05 · Buttons
+ * ====================================================== */
+.mecoy-button .elementor-button {
+  position: relative;
+  overflow: hidden;
+  font: 500 13px/1 var(--mecoy-font-body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 0;
+  transition: color var(--mecoy-base) var(--mecoy-ease);
+}
+.mecoy-button .elementor-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--mecoy-slate);
+  transform: translateY(100%);
+  transition: transform var(--mecoy-base) var(--mecoy-ease);
+  z-index: 0;
+}
+.mecoy-button .elementor-button:hover::before { transform: translateY(0); }
+.mecoy-button .elementor-button > span { position: relative; z-index: 1; }
+
+.mecoy-button--inverted .elementor-button {
+  background: var(--mecoy-off-white);
+  color: var(--mecoy-navy);
+}
+.mecoy-button--inverted .elementor-button::before { background: var(--mecoy-paper); }
+
+.mecoy-button--ghost .elementor-button {
+  background: transparent;
+  color: var(--mecoy-navy);
+  border: 1px solid var(--mecoy-navy);
+}
+.mecoy-button--ghost .elementor-button::before { background: var(--mecoy-navy); }
+.mecoy-button--ghost .elementor-button:hover { color: var(--mecoy-off-white); }
+
+/* =========================================================
+ * 06 · Forms
+ * ====================================================== */
+.mecoy-form .elementor-field-group { margin-bottom: 0; }
+
+.mecoy-form .elementor-field {
+  font: 400 16px/1.5 var(--mecoy-font-body);
+  color: var(--mecoy-ink);
+  background: var(--mecoy-paper);
+  border: 1px solid var(--mecoy-hairline);
+  border-radius: 0;
+  padding: 16px 18px;
+  transition: border-color var(--mecoy-fast) var(--mecoy-ease),
+              box-shadow var(--mecoy-fast) var(--mecoy-ease);
+}
+.mecoy-form .elementor-field:focus {
+  border-color: var(--mecoy-navy);
+  box-shadow: 0 0 0 3px rgba(26, 43, 60, 0.08);
+  outline: none;
+}
+.mecoy-form .elementor-field-textual::placeholder { color: var(--mecoy-placeholder); }
+
+.mecoy-form .elementor-field-label {
+  font: 500 13px/1.4 var(--mecoy-font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--mecoy-muted);
+  margin-bottom: 8px;
+}
+.mecoy-form .elementor-field-required::after { content: ""; }
+
+.mecoy-form .elementor-field-type-acceptance .elementor-field-subgroup label {
+  font-size: 14px;
+  color: var(--mecoy-muted);
+}
+.mecoy-form .elementor-field-type-acceptance a {
+  color: var(--mecoy-navy);
+  text-decoration: underline;
+}
+
+/* =========================================================
+ * 07 · Case Study Cards — Loop Item wrapper class .mecoy-card
+ * ====================================================== */
+.mecoy-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 420px;
+  padding: 48px 40px;
+  background: var(--mecoy-off-white);
+  border: 1px solid var(--mecoy-hairline);
+  transition: background var(--mecoy-base) var(--mecoy-ease),
+              transform var(--mecoy-base) var(--mecoy-ease),
+              box-shadow var(--mecoy-base) var(--mecoy-ease);
+}
+.mecoy-card:hover {
+  background: var(--mecoy-paper);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px -20px rgba(26, 43, 60, 0.18);
+}
+.mecoy-card .arrow { transition: transform var(--mecoy-base) var(--mecoy-ease); }
+.mecoy-card:hover .arrow { transform: translateX(4px); }
+
+.mecoy-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 32px;
+  padding: 48px 0;
+  border-top: 1px solid var(--mecoy-hairline);
+  border-bottom: 1px solid var(--mecoy-hairline);
+}
+.mecoy-metric { display: flex; flex-direction: column; gap: 8px; }
+.mecoy-metric__value {
+  font: 600 36px/1 var(--mecoy-font-display);
+  color: var(--mecoy-navy);
+  letter-spacing: -0.01em;
+}
+.mecoy-metric__label {
+  font: 500 12px/1.4 var(--mecoy-font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--mecoy-muted);
+}
+
+/* =========================================================
+ * 08 · Sector Filter Bar
+ * ====================================================== */
+.mecoy-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  padding: 24px 0;
+  font: 500 13px/1 var(--mecoy-font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.mecoy-filter__item {
+  color: var(--mecoy-muted);
+  text-decoration: none;
+  padding-bottom: 4px;
+  border-bottom: 1px solid transparent;
+  transition: color var(--mecoy-base) var(--mecoy-ease),
+              border-color var(--mecoy-base) var(--mecoy-ease);
+}
+.mecoy-filter__item:hover,
+.mecoy-filter__item.is-active {
+  color: var(--mecoy-navy);
+  border-color: var(--mecoy-navy);
+}
+
+/* =========================================================
+ * 09 · Logo Strip
+ * ====================================================== */
+.mecoy-logo-strip img {
+  filter: grayscale(100%);
+  opacity: 0.6;
+  transition: filter var(--mecoy-base) var(--mecoy-ease),
+              opacity var(--mecoy-base) var(--mecoy-ease);
+}
+.mecoy-logo-strip img:hover {
+  filter: grayscale(0);
+  opacity: 1;
+}
+
+/* =========================================================
+ * 10 · Strategy Pillars
+ * ====================================================== */
+.mecoy-pillar {
+  padding-top: 32px;
+  border-top: 1px solid transparent;
+  transition: border-color var(--mecoy-base) var(--mecoy-ease);
+}
+.mecoy-pillar:hover { border-top-color: var(--mecoy-navy); }
+
+/* =========================================================
+ * 11 · Hero
+ * ====================================================== */
+.mecoy-hero h1 {
+  max-width: 18ch;
+}
+
+/* =========================================================
+ * 12 · Article body — drop-cap on Insights
+ * ====================================================== */
+.mecoy-article-body > p:first-of-type::first-letter {
+  float: left;
+  font: 600 80px/0.85 var(--mecoy-font-display);
+  color: var(--mecoy-navy);
+  padding: 8px 12px 0 0;
+  margin-top: 4px;
+}
+
+/* =========================================================
+ * 13 · Footer
+ * ====================================================== */
+.mecoy-footer .menu-item a {
+  transition: color var(--mecoy-fast) var(--mecoy-ease);
+}
+.mecoy-footer .menu-item a:hover { color: var(--mecoy-slate); }
+
+/* =========================================================
+ * 14 · Reduced motion
+ * ====================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =========================================================
+ * 15 · Print
+ * ====================================================== */
+@media print {
+  .mecoy-header,
+  .mecoy-footer,
+  .elementor-button,
+  form { display: none !important; }
+  body { color: #000; background: #fff; }
+}

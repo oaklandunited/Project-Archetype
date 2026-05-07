@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0"
+  xmlns:excerpt="http://wordpress.org/export/1.2/excerpt/"
+  xmlns:content="http://purl.org/rss/1.0/modules/content/"
+  xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+  xmlns:dc="http://purl.org/dc/elements/1.1/"
+  xmlns:wp="http://wordpress.org/export/1.2/">
+<channel>
+  <title>Mecoy Communications</title>
+  <link>https://mecoy.com</link>
+  <description>Strategic communications.</description>
+  <pubDate>Thu, 07 May 2026 00:00:00 +0000</pubDate>
+  <language>en-US</language>
+  <wp:wxr_version>1.2</wp:wxr_version>
+  <wp:base_site_url>https://mecoy.com</wp:base_site_url>
+  <wp:base_blog_url>https://mecoy.com</wp:base_blog_url>
+
+  <wp:author>
+    <wp:author_id>1</wp:author_id>
+    <wp:author_login><![CDATA[mecoy_admin]]></wp:author_login>
+    <wp:author_email><![CDATA[admin@mecoy.com]]></wp:author_email>
+    <wp:author_display_name><![CDATA[Mecoy Editorial]]></wp:author_display_name>
+    <wp:author_first_name><![CDATA[Mecoy]]></wp:author_first_name>
+    <wp:author_last_name><![CDATA[Editorial]]></wp:author_last_name>
+  </wp:author>
+
+  <wp:term>
+    <wp:term_id>10</wp:term_id>
+    <wp:term_taxonomy>case_study_sector</wp:term_taxonomy>
+    <wp:term_slug><![CDATA[technology]]></wp:term_slug>
+    <wp:term_name><![CDATA[Technology]]></wp:term_name>
+  </wp:term>
+  <wp:term>
+    <wp:term_id>11</wp:term_id>
+    <wp:term_taxonomy>case_study_sector</wp:term_taxonomy>
+    <wp:term_slug><![CDATA[financial-services]]></wp:term_slug>
+    <wp:term_name><![CDATA[Financial Services]]></wp:term_name>
+  </wp:term>
+  <wp:term>
+    <wp:term_id>12</wp:term_id>
+    <wp:term_taxonomy>case_study_sector</wp:term_taxonomy>
+    <wp:term_slug><![CDATA[healthcare]]></wp:term_slug>
+    <wp:term_name><![CDATA[Healthcare]]></wp:term_name>
+  </wp:term>
+  <wp:term>
+    <wp:term_id>13</wp:term_id>
+    <wp:term_taxonomy>case_study_sector</wp:term_taxonomy>
+    <wp:term_slug><![CDATA[public-affairs]]></wp:term_slug>
+    <wp:term_name><![CDATA[Public Affairs]]></wp:term_name>
+  </wp:term>
+
+  <item>
+    <title>Home</title>
+    <link>https://mecoy.com/</link>
+    <pubDate>Thu, 07 May 2026 00:00:00 +0000</pubDate>
+    <dc:creator><![CDATA[mecoy_admin]]></dc:creator>
+    <wp:post_id>100</wp:post_id>
+    <wp:post_date><![CDATA[2026-05-07 00:00:00]]></wp:post_date>
+    <wp:post_name><![CDATA[home]]></wp:post_name>
+    <wp:status><![CDATA[publish]]></wp:status>
+    <wp:post_type><![CDATA[page]]></wp:post_type>
+    <content:encoded><![CDATA[]]></content:encoded>
+    <wp:postmeta>
+      <wp:meta_key><![CDATA[_wp_page_template]]></wp:meta_key>
+      <wp:meta_value><![CDATA[elementor_canvas]]></wp:meta_value>
+    </wp:postmeta>
+  </item>
+
+  <item>
+    <title>Approach</title>
+    <link>https://mecoy.com/approach/</link>
+    <wp:post_id>101</wp:post_id>
+    <wp:post_date><![CDATA[2026-05-07 00:00:00]]></wp:post_date>
+    <wp:post_name><![CDATA[approach]]></wp:post_name>
+    <wp:status><![CDATA[publish]]></wp:status>
+    <wp:post_type><![CDATA[page]]></wp:post_type>
+    <content:encoded><![CDATA[]]></content:encoded>
+    <wp:postmeta>
+      <wp:meta_key><![CDATA[_wp_page_template]]></wp:meta_key>
+      <wp:meta_value><![CDATA[elementor_canvas]]></wp:meta_value>
+    </wp:postmeta>
+  </item>
+
+  <item>
+    <title>About</title>
+    <wp:post_id>102</wp:post_id>
+    <wp:post_date><![CDATA[2026-05-07 00:00:00]]></wp:post_date>
+    <wp:post_name><![CDATA[about]]></wp:post_name>
+    <wp:status><![CDATA[publish]]></wp:status>
+    <wp:post_type><![CDATA[page]]></wp:post_type>
+    <content:encoded><![CDATA[]]></content:encoded>
+    <wp:postmeta>
+      <wp:meta_key><![CDATA[_wp_page_template]]></wp:meta_key>
+      <wp:meta_value><![CDATA[elementor_canvas]]></wp:meta_value>
+    </wp:postmeta>
+  </item>
+
+  <item>
+    <title>Contact</title>
+    <wp:post_id>103</wp:post_id>
+    <wp:post_date><![CDATA[2026-05-07 00:00:00]]></wp:post_date>
+    <wp:post_name><![CDATA[contact]]></wp:post_name>
+    <wp:status><![CDATA[publish]]></wp:status>
+    <wp:post_type><![CDATA[page]]></wp:post_type>
+    <content:encoded><![CDATA[]]></content:encoded>
+    <wp:postmeta>
+      <wp:meta_key><![CDATA[_wp_page_template]]></wp:meta_key>
+      <wp:meta_value><![CDATA[elementor_canvas]]></wp:meta_value>
+    </wp:postmeta>
+  </item>
+
+  <item>
+    <title>Privacy</title>
+    <wp:post_id>104</wp:post_id>
+    <wp:post_name><![CDATA[privacy]]></wp:post_name>
+    <wp:status><![CDATA[publish]]></wp:status>
+    <wp:post_type><![CDATA[page]]></wp:post_type>
+    <content:encoded><![CDATA[<h2>Privacy Policy</h2><p>Placeholder copy. Replace with finalized policy before launch.</p>]]></content:encoded>
+  </item>
+
+  <item>
+    <title>Terms</title>
+    <wp:post_id>105</wp:post_id>
+    <wp:post_name><![CDATA[terms]]></wp:post_name>
+    <wp:status><![CDATA[publish]]></wp:status>
+    <wp:post_type><![CDATA[page]]></wp:post_type>
+    <content:encoded><![CDATA[<h2>Terms of Use</h2><p>Placeholder copy.</p>]]></content:encoded>
+  </item>
+
+  <item>
+    <title>Thank You</title>
+    <wp:post_id>106</wp:post_id>
+    <wp:post_name><![CDATA[thank-you]]></wp:post_name>
+    <wp:status><![CDATA[publish]]></wp:status>
+    <wp:post_type><![CDATA[page]]></wp:post_type>
+    <content:encoded><![CDATA[]]></content:encoded>
+  </item>
+
+  <item>
+    <title>Subscribed</title>
+    <wp:post_id>107</wp:post_id>
+    <wp:post_name><![CDATA[subscribed]]></wp:post_name>
+    <wp:status><![CDATA[publish]]></wp:status>
+    <wp:post_type><![CDATA[page]]></wp:post_type>
+    <content:encoded><![CDATA[]]></content:encoded>
+  </item>
+
+  <item>
+    <title>Reframing a category leader for the AI era</title>
+    <link>https://mecoy.com/results/reframing-ai-era/</link>
+    <wp:post_id>200</wp:post_id>
+    <wp:post_date><![CDATA[2026-04-15 09:00:00]]></wp:post_date>
+    <wp:post_name><![CDATA[reframing-ai-era]]></wp:post_name>
+    <wp:status><![CDATA[publish]]></wp:status>
+    <wp:post_type><![CDATA[case_study]]></wp:post_type>
+    <content:encoded><![CDATA[A leading enterprise software company faced a perception gap: customers saw legacy infrastructure where the company saw an AI-native platform. We led a six-month repositioning that included narrative redesign, executive thought leadership, and earned-media campaigns timed to product milestones.]]></content:encoded>
+    <excerpt:encoded><![CDATA[Repositioning a category leader through narrative redesign and earned media.]]></excerpt:encoded>
+    <category domain="case_study_sector" nicename="technology"><![CDATA[Technology]]></category>
+    <wp:postmeta>
+      <wp:meta_key><![CDATA[client_name]]></wp:meta_key>
+      <wp:meta_value><![CDATA[Confidential — Fortune 500 SaaS]]></wp:meta_value>
+    </wp:postmeta>
+    <wp:postmeta>
+      <wp:meta_key><![CDATA[cs_problem]]></wp:meta_key>
+      <wp:meta_value><![CDATA[<p>The company had spent a decade as the dominant player in workflow automation, but analyst coverage and customer interviews showed a worrying drift: prospects were defaulting to AI-native challengers in 38% of evaluations.</p>]]></wp:meta_value>
+    </wp:postmeta>
+    <wp:postmeta>
+      <wp:meta_key><![CDATA[cs_solution]]></wp:meta_key>
+      <wp:meta_value><![CDATA[<p>We rebuilt the company's narrative around three proof points — model-agnostic architecture, customer outcomes at scale, and the platform's data-gravity advantage — and sequenced 14 earned-media moments over two quarters to reinforce each.</p>]]></wp:meta_value>
+    </wp:postmeta>
+    <wp:postmeta>
+      <wp:meta_key><![CDATA[cs_outcome]]></wp:meta_key>
+      <wp:meta_value><![CDATA[<p>Win rates against AI-native challengers improved 22 points over six months. Tier-1 analyst coverage tripled. The CEO landed two flagship interviews and a keynote slot at the industry's anchor conference.</p>]]></wp:meta_value>
+    </wp:postmeta>
+    <wp:postmeta>
+      <wp:meta_key><![CDATA[cs_primary_metric]]></wp:meta_key>
+      <wp:meta_value><![CDATA[+22 pts]]></wp:meta_value>
+    </wp:postmeta>
+    <wp:postmeta>
+      <wp:meta_key><![CDATA[cs_primary_metric_label]]></wp:meta_key>
+      <wp:meta_value><![CDATA[Win rate vs. AI-native challengers]]></wp:meta_value>
+    </wp:postmeta>
+    <wp:postmeta>
+      <wp:meta_key><![CDATA[cs_engagement_period]]></wp:meta_key>
+      <wp:meta_value><![CDATA[Q3 2025 — Q1 2026]]></wp:meta_value>
+    </wp:postmeta>
+  </item>
+
+  <item>
+    <title>An IPO narrative the market actually believed</title>
+    <wp:post_id>201</wp:post_id>
+    <wp:post_date><![CDATA[2026-03-12 09:00:00]]></wp:post_date>
+    <wp:post_name><![CDATA[ipo-narrative]]></wp:post_name>
+    <wp:status><![CDATA[publish]]></wp:status>
+    <wp:post_type><![CDATA[case_study]]></wp:post_type>
+    <content:encoded><![CDATA[A profitable fintech preparing for IPO needed an investor narrative that distinguished it from a crowded comparable set. We led roadshow message development, analyst day prep, and earned-media coverage in the eight weeks before pricing.]]></content:encoded>
+    <category domain="case_study_sector" nicename="financial-services"><![CDATA[Financial Services]]></category>
+    <wp:postmeta>
+      <wp:meta_key><![CDATA[client_name]]></wp:meta_key>
+      <wp:meta_value><![CDATA[Confidential — Fintech]]></wp:meta_value>
+    </wp:postmeta>
+    <wp:postmeta>
+      <wp:meta_key><![CDATA[cs_problem]]></wp:meta_key>
+      <wp:meta_value><![CDATA[<p>Underwriters were positioning the company against three comparables that all traded at flat or down multiples post-IPO. Without differentiation, the offering was likely to price at the bottom of the range.</p>]]></wp:meta_value>
+    </wp:postmeta>
+    <wp:postmeta>
+      <wp:meta_key><![CDATA[cs_solution]]></wp:meta_key>
+      <wp:meta_value><![CDATA[<p>We built a narrative anchored in unit economics and recurring-revenue durability — not growth rate — which let analysts compare the company to a different cohort entirely. The CEO and CFO were drilled across 200+ likely investor questions.</p>]]></wp:meta_value>
+    </wp:postmeta>
+    <wp:postmeta>
+      <wp:meta_key><![CDATA[cs_outcome]]></wp:meta_key>
+      <wp:meta_value><![CDATA[<p>The offering priced above the range and traded up 18% on day one. Four major analysts initiated coverage at Buy within 90 days.</p>]]></wp:meta_value>
+    </wp:postmeta>
+    <wp:postmeta>
+      <wp:meta_key><![CDATA[cs_primary_metric]]></wp:meta_key>
+      <wp:meta_value><![CDATA[+18%]]></wp:meta_value>
+    </wp:postmeta>
+    <wp:postmeta>
+      <wp:meta_key><![CDATA[cs_primary_metric_label]]></wp:meta_key>
+      <wp:meta_value><![CDATA[Day-one trading vs. issue price]]></wp:meta_value>
+    </wp:postmeta>
+    <wp:postmeta>
+      <wp:meta_key><![CDATA[cs_engagement_period]]></wp:meta_key>
+      <wp:meta_value><![CDATA[Q4 2025 — Q1 2026]]></wp:meta_value>
+    </wp:postmeta>
+  </item>
+
+  <item>
+    <title>Crisis communications that protected $400M in revenue</title>
+    <wp:post_id>202</wp:post_id>
+    <wp:post_date><![CDATA[2026-02-08 09:00:00]]></wp:post_date>
+    <wp:post_name><![CDATA[crisis-communications-revenue]]></wp:post_name>
+    <wp:status><![CDATA[publish]]></wp:status>
+    <wp:post_type><![CDATA[case_study]]></wp:post_type>
+    <content:encoded><![CDATA[A healthcare provider faced a regulatory inquiry that threatened a flagship contract. We led the 72-hour response, coordinated with legal and IR, and managed earned and owned-media communications for the next 90 days.]]></content:encoded>
+    <category domain="case_study_sector" nicename="healthcare"><![CDATA[Healthcare]]></category>
+    <wp:postmeta>
+      <wp:meta_key><![CDATA[client_name]]></wp:meta_key>
+      <wp:meta_value><![CDATA[Confidential — Healthcare Provider]]></wp:meta_value>
+    </wp:postmeta>
+    <wp:postmeta>
+      <wp:meta_key><![CDATA[cs_problem]]></wp:meta_key>
+      <wp:meta_value><![CDATA[<p>A surprise regulatory inquiry surfaced 36 hours before a major contract renewal. Without a coordinated response, the inquiry would dominate coverage and put renewal at risk.</p>]]></wp:meta_value>
+    </wp:postmeta>
+    <wp:postmeta>
+      <wp:meta_key><![CDATA[cs_solution]]></wp:meta_key>
+      <wp:meta_value><![CDATA[<p>We assembled a crisis cell within four hours, drafted a single source of truth for all stakeholders, and managed proactive briefings with the three reporters most likely to shape the narrative.</p>]]></wp:meta_value>
+    </wp:postmeta>
+    <wp:postmeta>
+      <wp:meta_key><![CDATA[cs_outcome]]></wp:meta_key>
+      <wp:meta_value><![CDATA[<p>The contract renewed on schedule. Coverage was factual and brief. The regulator closed the inquiry without action 60 days later.</p>]]></wp:meta_value>
+    </wp:postmeta>
+    <wp:postmeta>
+      <wp:meta_key><![CDATA[cs_primary_metric]]></wp:meta_key>
+      <wp:meta_value><![CDATA[$400M]]></wp:meta_value>
+    </wp:postmeta>
+    <wp:postmeta>
+      <wp:meta_key><![CDATA[cs_primary_metric_label]]></wp:meta_key>
+      <wp:meta_value><![CDATA[Contract revenue protected]]></wp:meta_value>
+    </wp:postmeta>
+    <wp:postmeta>
+      <wp:meta_key><![CDATA[cs_engagement_period]]></wp:meta_key>
+      <wp:meta_value><![CDATA[Q1 2026]]></wp:meta_value>
+    </wp:postmeta>
+  </item>
+
+  <item>
+    <title>Building a policy coalition that moved a vote</title>
+    <wp:post_id>203</wp:post_id>
+    <wp:post_date><![CDATA[2026-01-22 09:00:00]]></wp:post_date>
+    <wp:post_name><![CDATA[policy-coalition]]></wp:post_name>
+    <wp:status><![CDATA[publish]]></wp:status>
+    <wp:post_type><![CDATA[case_study]]></wp:post_type>
+    <content:encoded><![CDATA[A trade association needed to build cross-aisle support for emerging legislation. We assembled a coalition of unlikely allies, shaped the third-party narrative, and orchestrated 14 weeks of coordinated outreach.]]></content:encoded>
+    <category domain="case_study_sector" nicename="public-affairs"><![CDATA[Public Affairs]]></category>
+    <wp:postmeta>
+      <wp:meta_key><![CDATA[client_name]]></wp:meta_key>
+      <wp:meta_value><![CDATA[Trade Association]]></wp:meta_value>
+    </wp:postmeta>
+    <wp:postmeta>
+      <wp:meta_key><![CDATA[cs_problem]]></wp:meta_key>
+      <wp:meta_value><![CDATA[<p>Legislation that would have materially harmed the association's members was advancing with strong support from one party. Internal lobbying alone wasn't going to stop it.</p>]]></wp:meta_value>
+    </wp:postmeta>
+    <wp:postmeta>
+      <wp:meta_key><![CDATA[cs_solution]]></wp:meta_key>
+      <wp:meta_value><![CDATA[<p>We identified seven third-party voices — including unlikely allies on the other side of the aisle — and built a coalition narrative around shared economic concerns. Earned media followed.</p>]]></wp:meta_value>
+    </wp:postmeta>
+    <wp:postmeta>
+      <wp:meta_key><![CDATA[cs_outcome]]></wp:meta_key>
+      <wp:meta_value><![CDATA[<p>The bill was substantially amended before vote. 100M+ earned-media impressions reached the relevant policymaker audiences. The coalition continues to operate as a standing voice on adjacent issues.</p>]]></wp:meta_value>
+    </wp:postmeta>
+    <wp:postmeta>
+      <wp:meta_key><![CDATA[cs_primary_metric]]></wp:meta_key>
+      <wp:meta_value><![CDATA[100M+]]></wp:meta_value>
+    </wp:postmeta>
+    <wp:postmeta>
+      <wp:meta_key><![CDATA[cs_primary_metric_label]]></wp:meta_key>
+      <wp:meta_value><![CDATA[Earned-media impressions]]></wp:meta_value>
+    </wp:postmeta>
+    <wp:postmeta>
+      <wp:meta_key><![CDATA[cs_engagement_period]]></wp:meta_key>
+      <wp:meta_value><![CDATA[Q4 2025 — Q1 2026]]></wp:meta_value>
+    </wp:postmeta>
+  </item>
+
+  <item>
+    <title>The case for restraint in earned media</title>
+    <wp:post_id>300</wp:post_id>
+    <wp:post_date><![CDATA[2026-04-30 09:00:00]]></wp:post_date>
+    <wp:post_name><![CDATA[restraint-in-earned-media]]></wp:post_name>
+    <wp:status><![CDATA[publish]]></wp:status>
+    <wp:post_type><![CDATA[post]]></wp:post_type>
+    <content:encoded><![CDATA[<p>Most communications teams are over-active. They mistake activity for impact, and visibility for value. The best earned-media programs we run are the ones with the fewest moments — but each one timed precisely to a moment of substance.</p><p>Here's what we've learned from running campaigns for executives who only want to be quoted when it actually moves something.</p><h2>Frequency is a tax on attention</h2><p>Every commentary placement spends a small amount of an executive's reputational capital. Most teams treat that account as if it were unlimited. It isn't.</p>]]></content:encoded>
+    <excerpt:encoded><![CDATA[Why the best earned-media programs say less, not more.]]></excerpt:encoded>
+    <category domain="category" nicename="strategy"><![CDATA[Strategy]]></category>
+  </item>
+
+  <item>
+    <title>What "thought leadership" actually means</title>
+    <wp:post_id>301</wp:post_id>
+    <wp:post_date><![CDATA[2026-03-18 09:00:00]]></wp:post_date>
+    <wp:post_name><![CDATA[thought-leadership-actually-means]]></wp:post_name>
+    <wp:status><![CDATA[publish]]></wp:status>
+    <wp:post_type><![CDATA[post]]></wp:post_type>
+    <content:encoded><![CDATA[<p>The phrase has been hollowed out. To most agencies, "thought leadership" is a synonym for "ghostwritten op-ed." To us, it's something narrower and harder: a specific, defensible, repeated point of view that other people start citing.</p>]]></content:encoded>
+    <excerpt:encoded><![CDATA[A working definition of a phrase most agencies have rendered meaningless.]]></excerpt:encoded>
+    <category domain="category" nicename="narrative"><![CDATA[Narrative]]></category>
+  </item>
+
+  <item>
+    <title>Sample Senior Practitioner</title>
+    <wp:post_id>400</wp:post_id>
+    <wp:post_date><![CDATA[2026-05-07 00:00:00]]></wp:post_date>
+    <wp:post_name><![CDATA[sample-practitioner]]></wp:post_name>
+    <wp:status><![CDATA[publish]]></wp:status>
+    <wp:post_type><![CDATA[team_member]]></wp:post_type>
+    <content:encoded><![CDATA[<p>Twenty years of senior counsel for CEOs, boards, and policy leaders.</p>]]></content:encoded>
+    <wp:postmeta>
+      <wp:meta_key><![CDATA[role]]></wp:meta_key>
+      <wp:meta_value><![CDATA[Founding Partner]]></wp:meta_value>
+    </wp:postmeta>
+    <wp:postmeta>
+      <wp:meta_key><![CDATA[short_bio]]></wp:meta_key>
+      <wp:meta_value><![CDATA[Twenty years of senior counsel for CEOs, boards, and policy leaders. Previously at a global communications firm.]]></wp:meta_value>
+    </wp:postmeta>
+    <wp:postmeta>
+      <wp:meta_key><![CDATA[display_order]]></wp:meta_key>
+      <wp:meta_value><![CDATA[10]]></wp:meta_value>
+    </wp:postmeta>
+  </item>
+
+</channel>
+</rss>

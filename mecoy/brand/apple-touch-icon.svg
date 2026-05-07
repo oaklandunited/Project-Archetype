@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Mecoy Communications — Apple Touch Icon (180x180 native)
+  Off-white M on Deep Navy background. iOS adds rounded corners at OS level.
+  Export to PNG at 180×180 for production: realfavicongenerator.net
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 180 180"
+     width="180"
+     height="180">
+  <rect width="180" height="180" fill="#1A2B3C" />
+  <path d="M 38,142 L 38,38 L 90,108 L 142,38 L 142,142"
+        fill="none"
+        stroke="#F7F5F1"
+        stroke-width="14"
+        stroke-linejoin="miter"
+        stroke-linecap="butt"
+        stroke-miterlimit="4" />
+</svg>
